@@ -1,0 +1,126 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ exam.get_title }} | {% trans "परीक्षा कक्ष" %}{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5 py-3">
+  <!-- Exam Room Sticky Header -->
+  <div class="gurukul-card p-3 mb-4 shadow-sm border d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 sticky-top" style="top: 60px; z-index: 990;">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge-custom badge-student">{{ exam.get_exam_type_display }}</span>
+        <span class="text-secondary small">{{ exam.course.get_title }}</span>
+      </div>
+      <h4 class="fw-bold mb-0 text-primary">{{ exam.get_title }}</h4>
+    </div>
+
+    <!-- Live Timer Display -->
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2 px-3 py-2 rounded border shadow-xs" style="background-color: var(--bg-surface-secondary);">
+        <i data-lucide="clock" class="icon-inline text-blue"></i>
+        <span class="text-secondary small fw-semibold">{% trans "बाँकी समय:" %}</span>
+        <span id="exam-countdown-timer" data-seconds-left="{{ seconds_left }}" class="fs-5 fw-bold text-primary font-monospace">--:--</span>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="if(confirm('के तपाईं निश्चित रूपमा परीक्षा बुझाउन चाहनुहुन्छ? Are you sure you want to submit?')) { document.getElementById('exam-submission-form').submit(); }">
+        <i data-lucide="check-check" class="icon-inline"></i>
+        <span>{% trans "परीक्षा बुझाउनुहोस्" %}</span>
+      </button>
+    </div>
+  </div>
+
+  <form id="exam-submission-form" method="post" action="{% url 'examinations:submit_exam' session.pk %}">
+    {% csrf_token %}
+
+    <div class="exam-layout">
+      <!-- Left Column: Questions List -->
+      <div class="d-flex flex-column gap-4">
+        {% for question in questions %}
+          <div class="gurukul-card p-4 border" id="q-container-{{ forloop.counter }}">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <span class="badge-custom badge-student fw-bold fs-6">
+                {% trans "प्रश्न नं." %} {{ forloop.counter }}
+              </span>
+              <span class="small text-secondary">
+                <i data-lucide="award" class="icon-inline text-gold"></i> {{ question.marks }} {% trans "अङ्क" %}
+              </span>
+            </div>
+
+            <div class="fw-semibold text-primary mb-4" style="font-size: 1.125rem; line-height: 1.6;">
+              {{ question.get_question_text }}
+            </div>
+
+            <!-- Options Radio Group -->
+            <div class="d-flex flex-column gap-3">
+              {% for option in question.options.all %}
+                <label class="p-3 rounded border d-flex align-items-center gap-3 cursor-pointer option-label transition-fast" style="background-color: var(--bg-surface-secondary); cursor: pointer;">
+                  <input type="radio" 
+                         name="question_{{ question.id }}" 
+                         value="{{ option.id }}" 
+                         class="form-check-input mt-0 q-radio"
+                         data-q-num="{{ forloop.parentloop.counter }}"
+                         onchange="markAnswered({{ forloop.parentloop.counter }})">
+                  <span class="text-primary fs-6">{{ option.get_option_text }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+
+        <!-- Bottom Submit Button -->
+        <div class="text-center py-4">
+          <button type="submit" class="btn btn-primary btn-lg px-5 py-3 shadow-md fw-bold" onclick="return confirm('के तपाईं परीक्षा बुझाउन तयार हुनुहुन्छ? Are you ready to submit your exam?');">
+            <i data-lucide="check-circle" class="icon-inline"></i>
+            <span>{% trans "सम्पूर्ण परीक्षा सम्पन्न गरी बुझाउनुहोस्" %}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Question Palette Sidebar -->
+      <div class="sticky-top" style="top: 150px;">
+        <div class="gurukul-card p-4 border">
+          <h6 class="fw-bold text-primary mb-3 d-flex align-items-center justify-content-between">
+            <span>{% trans "प्रश्न प्यालेट (Question Palette)" %}</span>
+            <span class="badge bg-secondary small">{{ questions|length }}</span>
+          </h6>
+
+          <div class="question-nav-grid mb-4">
+            {% for question in questions %}
+              <a href="#q-container-{{ forloop.counter }}" 
+                 id="palette-btn-{{ forloop.counter }}" 
+                 class="q-nav-btn text-decoration-none">
+                {{ forloop.counter }}
+              </a>
+            {% endfor %}
+          </div>
+
+          <hr class="border-color my-3">
+
+          <div class="small text-secondary d-flex flex-column gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="rounded bg-success" style="width: 14px; height: 14px; display: inline-block;"></span>
+              <span>{% trans "उत्तर दिइएको (Answered)" %}</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="rounded" style="width: 14px; height: 14px; display: inline-block; background-color: var(--bg-surface-secondary); border: 1px solid var(--border-color);"></span>
+              <span>{% trans "बाँकी प्रश्न (Unanswered)" %}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function markAnswered(qNum) {
+  const paletteBtn = document.getElementById(`palette-btn-${qNum}`);
+  if (paletteBtn) {
+    paletteBtn.classList.add('answered');
+  }
+}
+</script>
+{% endblock %}

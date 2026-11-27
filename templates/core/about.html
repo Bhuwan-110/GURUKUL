@@ -1,0 +1,49 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "हाम्रो बारेमा" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="gurukul-card p-4 p-md-5">
+        <div class="text-center mb-4">
+          <div class="navbar-brand-icon mx-auto mb-3" style="width: 56px; height: 56px;">
+            <i data-lucide="graduation-cap" style="width: 32px; height: 32px;"></i>
+          </div>
+          <h2 class="fw-bold mb-2">{{ PLATFORM_NAME }}</h2>
+          <p class="text-secondary lead fs-6">ज्ञानम् परमं बलम् | Excellence in Learning</p>
+        </div>
+
+        <div class="content-body text-secondary" style="line-height: 1.8;">
+          <p>
+            {% trans "GuRuKuL शिक्षा नेपालका विद्यार्थीहरूका लागि समर्पित एक आधुनिक, द्विभाषिक शैक्षिक मञ्च हो। हाम्रो उद्देश्य नेपालको राष्ट्रिय पाठ्यक्रम र अन्तर्राष्ट्रिय स्तरको गुणस्तरलाई समायोजन गरी प्रत्येक विद्यार्थीलाई पहुँचयोग्य र प्रभावकारी शिक्षा प्रदान गर्नु हो।" %}
+          </p>
+
+          <h5 class="fw-bold text-primary mt-4 mb-2">{% trans "हाम्रो दृष्टिकोण (Vision)" %}</h5>
+          <p>
+            {% trans "डिजिटल प्रविधिको अधिकतम सदुपयोग गरी भौगोलिक दूरीलाई मेटाउँदै नेपालका कुनाकाप्चासम्म गुणस्तरीय शिक्षा, डिजिटल पाठ्यसामग्री र पारदर्शी अनलाइन मूल्यांकन प्रणाली पुर्‍याउनु।" %}
+          </p>
+
+          <h5 class="fw-bold text-primary mt-4 mb-2">{% trans "मुख्य विशेषताहरू" %}</h5>
+          <ul class="mb-4">
+            <li>{% trans "कक्षा १० (SEE) तथा +२ विज्ञान र व्यवस्थापनका लागि पूर्ण पाठ्यक्रम।" %}</li>
+            <li>{% trans "इन्जिनियरिङ (IOE) र चिकित्सा शिक्षा (CEE) प्रवेश परीक्षाका लागि नमुना परीक्षाहरू।" %}</li>
+            <li>{% trans "लोकसेवा आयोग (Loksewa Aayog) विभिन्न तहका वस्तुगत प्रश्नोत्तरहरू।" %}</li>
+            <li>{% trans "तत्काल नतिजा, सही उत्तरको विस्तृत व्याख्या र व्यक्तिगत प्रगति विश्लेषण।" %}</li>
+          </ul>
+
+          <div class="p-3 rounded border text-center" style="background-color: var(--bg-surface-secondary);">
+            <div class="fw-bold text-primary mb-1">{% trans "के तपाईं सामेल हुन तयार हुनुहुन्छ?" %}</div>
+            <p class="small text-secondary mb-3">{% trans "आजै दर्ता गर्नुहोस् र आफ्नो सिकाइ यात्रालाई नयाँ उचाइ दिनुहोस्।" %}</p>
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm px-4">
+              {% trans "निःशुल्क दर्ता हुनुहोस्" %}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

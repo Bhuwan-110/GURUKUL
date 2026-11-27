@@ -1,0 +1,251 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "ड्यासबोर्ड" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="app-container">
+  {% include 'base/sidebar.html' with active_tab='dashboard' %}
+
+  <div class="app-main">
+    <!-- Welcome Header -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">
+          {% trans "नमस्ते," %} {{ user.display_name }}! 👋
+        </h3>
+        <p class="text-secondary small mb-0">{% trans "GuRuKuL शिक्षा ड्यासबोर्डमा तपाईंको शैक्षिक प्रगति तथा परीक्षा नतिजा हेर्नुहोस्।" %}</p>
+      </div>
+
+      <div class="d-flex gap-2">
+        <a href="{% url 'examinations:list' %}" class="btn btn-primary btn-sm">
+          <i data-lucide="play" class="icon-inline"></i>
+          <span>{% trans "परीक्षा सुरु गर्नुहोस्" %}</span>
+        </a>
+        <a href="{% url 'courses:list' %}" class="btn btn-outline-custom btn-sm">
+          <i data-lucide="compass" class="icon-inline"></i>
+          <span>{% trans "पाठ्यक्रमहरू" %}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4 Stats Cards Grid -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="gurukul-card p-3 border">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="text-secondary small fw-semibold">{% trans "भर्ना भएका पाठ्यक्रम" %}</span>
+            <div class="rounded p-2 bg-primary text-white">
+              <i data-lucide="book-open" class="icon-inline"></i>
+            </div>
+          </div>
+          <div class="fw-bold fs-3 text-primary">{{ total_enrolled }}</div>
+          <small class="text-secondary">{% trans "सक्रिय कक्षाहरू" %}</small>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="gurukul-card p-3 border">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="text-secondary small fw-semibold">{% trans "सम्पन्न परीक्षाहरू" %}</span>
+            <div class="rounded p-2 bg-navy text-gold">
+              <i data-lucide="file-check-2" class="icon-inline"></i>
+            </div>
+          </div>
+          <div class="fw-bold fs-3 text-primary">{{ exams_taken }}</div>
+          <small class="text-secondary">{% trans "अभ्यास तथा नमुना टेस्ट" %}</small>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="gurukul-card p-3 border">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="text-secondary small fw-semibold">{% trans "औसत प्राप्ताङ्क (Average)" %}</span>
+            <div class="rounded p-2 bg-success text-white">
+              <i data-lucide="trending-up" class="icon-inline"></i>
+            </div>
+          </div>
+          <div class="fw-bold fs-3 text-primary">{{ avg_score }}%</div>
+          <small class="text-secondary">{% trans "समग्र प्रदर्शन" %}</small>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="gurukul-card p-3 border">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="text-secondary small fw-semibold">{% trans "उत्तीर्ण दर (Pass Rate)" %}</span>
+            <div class="rounded p-2 bg-warning text-dark">
+              <i data-lucide="award" class="icon-inline"></i>
+            </div>
+          </div>
+          <div class="fw-bold fs-3 text-primary">{{ pass_rate }}%</div>
+          <small class="text-secondary">{% trans "सफलता दर" %}</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts & Analytics Row -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-8">
+        <div class="gurukul-card p-4 border h-100">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+              <h5 class="fw-bold mb-0 text-primary">{% trans "परीक्षा प्रगति तथा नतिजा ग्राफ (Chart.js)" %}</h5>
+              <p class="text-secondary small mb-0">{% trans "विभिन्न परीक्षाहरूमा तपाईंले प्राप्त गर्नुभएको अङ्क प्रतिशतको तुलना" %}</p>
+            </div>
+          </div>
+
+          <div style="height: 280px; position: relative;">
+            <canvas id="scoreProgressionChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Exams Quick Column -->
+      <div class="col-lg-4">
+        <div class="gurukul-card p-4 border h-100">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="fw-bold mb-0 text-primary">{% trans "आगामी परीक्षाहरू" %}</h5>
+            <a href="{% url 'examinations:list' %}" class="small text-blue text-decoration-none">{% trans "सबै" %}</a>
+          </div>
+
+          <div class="d-flex flex-column gap-3">
+            {% for exam in upcoming_exams %}
+              <div class="p-3 rounded border" style="background-color: var(--bg-surface-secondary);">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                  <h6 class="fw-semibold mb-0 text-primary small">{{ exam.get_title }}</h6>
+                  <span class="badge-custom badge-student" style="font-size: 0.65rem;">{{ exam.get_exam_type_display }}</span>
+                </div>
+                <div class="text-secondary small d-flex align-items-center justify-content-between mt-2">
+                  <span><i data-lucide="clock" class="icon-inline me-1"></i>{{ exam.duration_minutes }} मिनेट</span>
+                  <a href="{% url 'examinations:detail' exam.pk %}" class="btn btn-sm btn-primary py-0 px-2" style="font-size: 0.75rem;">
+                    {% trans "सुरु" %}
+                  </a>
+                </div>
+              </div>
+            {% empty %}
+              <p class="text-secondary small mb-0">{% trans "हाल कुनै नयाँ परीक्षा निर्धारित छैन।" %}</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lower Row: Enrolled Courses & Announcements -->
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="gurukul-card p-4 border">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="fw-bold mb-0 text-primary">{% trans "मेरा सक्रिय पाठ्यक्रमहरू" %}</h5>
+            <a href="{% url 'courses:my_courses' %}" class="small text-blue text-decoration-none">{% trans "सबै हेर्नुहोस्" %}</a>
+          </div>
+
+          <div class="d-flex flex-column gap-3">
+            {% for enrollment in enrolled_courses %}
+              <div class="p-3 rounded border d-flex align-items-center justify-content-between" style="background-color: var(--bg-surface-secondary);">
+                <div>
+                  <div class="fw-bold text-primary">{{ enrollment.course.get_title }}</div>
+                  <small class="text-secondary">{{ enrollment.course.category.get_name }} • {{ enrollment.course.subjects.count }} {% trans "विषय" %}</small>
+                </div>
+                <a href="{% url 'courses:detail' enrollment.course.slug %}" class="btn btn-sm btn-outline-custom">
+                  {% trans "पढ्नुहोस्" %} <i data-lucide="chevron-right" class="icon-inline"></i>
+                </a>
+              </div>
+            {% empty %}
+              <div class="text-center py-4 text-secondary small">
+                <p class="mb-2">{% trans "तपाईंले कुनै पाठ्यक्रममा भर्ना गर्नुभएको छैन।" %}</p>
+                <a href="{% url 'courses:list' %}" class="btn btn-primary btn-sm">{% trans "पाठ्यक्रमहरू अन्वेषण गर्नुहोस्" %}</a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="gurukul-card p-4 border">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="fw-bold mb-0 text-primary">{% trans "सूचना तथा तालिका" %}</h5>
+            <a href="{% url 'analytics:announcements' %}" class="small text-blue text-decoration-none">{% trans "सबै सूचना" %}</a>
+          </div>
+
+          <div class="d-flex flex-column gap-2">
+            {% for notice in recent_announcements %}
+              <div class="p-2 border-bottom">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge-custom {% if notice.is_urgent %}badge-admin{% else %}badge-student{% endif %}" style="font-size: 0.65rem;">
+                    {{ notice.get_category_display }}
+                  </span>
+                  <small class="text-secondary">{{ notice.published_at|date:"M d" }}</small>
+                </div>
+                <div class="fw-semibold small text-primary">{{ notice.get_title }}</div>
+              </div>
+            {% empty %}
+              <p class="text-secondary small mb-0">{% trans "कुनै ताजा सूचना छैन।" %}</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const ctx = document.getElementById('scoreProgressionChart');
+  if (!ctx) return;
+
+  const rawLabels = {{ chart_labels_json|safe }};
+  const rawScores = {{ chart_scores_json|safe }};
+
+  const labels = rawLabels.length > 0 ? rawLabels : ['SEE Math Mock 1', 'Science Quiz 1', 'IOE Physics Mock', 'Loksewa GK 1', 'English Term 1'];
+  const scores = rawScores.length > 0 ? rawScores : [65, 78, 82, 70, 88];
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '{% trans "प्राप्ताङ्क प्रतिशत (%)" %}',
+        data: scores,
+        borderColor: '#2563EB',
+        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+        borderWidth: 2.5,
+        fill: true,
+        tension: 0.35,
+        pointBackgroundColor: '#F5B942',
+        pointBorderColor: '#102A56',
+        pointBorderWidth: 2,
+        pointRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          labels: {
+            boxWidth: 14,
+            font: { family: "'Inter', 'Noto Sans Devanagari', sans-serif" }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          grid: { color: 'rgba(100, 116, 139, 0.1)' },
+          ticks: { callback: function(value) { return value + '%'; } }
+        },
+        x: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+});
+</script>
+{% endblock %}

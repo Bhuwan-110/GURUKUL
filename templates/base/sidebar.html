@@ -1,0 +1,66 @@
+{% load i18n %}
+<aside class="app-sidebar shadow-xs">
+  <!-- User Profile Mini-Card -->
+  <div class="d-flex align-items-center gap-3 p-2 mb-3 rounded" style="background-color: var(--bg-surface-secondary);">
+    <div class="rounded-circle bg-navy text-white d-flex align-items-center justify-content-center fw-bold" style="width: 42px; height: 42px; font-size: 1rem;">
+      {% if user.first_name %}{{ user.first_name|first|upper }}{% else %}{{ user.username|first|upper }}{% endif %}
+    </div>
+    <div class="overflow-hidden">
+      <div class="fw-bold text-truncate text-primary" style="font-size: 0.925rem;">{{ user.display_name }}</div>
+      <span class="badge-custom {{ user.role_badge_class }}" style="font-size: 0.65rem; padding: 0.15rem 0.45rem;">
+        {{ user.get_role_display }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Navigation items -->
+  <div class="text-uppercase text-secondary fw-semibold mb-2" style="font-size: 0.7rem; letter-spacing: 0.05em; padding-left: 0.75rem;">
+    {% trans "मुख्य मेनु" %}
+  </div>
+
+  <a href="{% url 'analytics:dashboard' %}" class="sidebar-nav-item {% if active_tab == 'dashboard' %}active{% endif %}">
+    <i data-lucide="layout-dashboard" class="icon-inline"></i>
+    <span>{% trans "ड्यासबोर्ड (Overview)" %}</span>
+  </a>
+
+  <a href="{% url 'courses:my_courses' %}" class="sidebar-nav-item {% if active_tab == 'my_courses' %}active{% endif %}">
+    <i data-lucide="book-marked" class="icon-inline"></i>
+    <span>{% trans "मेरा पाठ्यक्रमहरू" %}</span>
+  </a>
+
+  <a href="{% url 'courses:list' %}" class="sidebar-nav-item {% if active_tab == 'all_courses' %}active{% endif %}">
+    <i data-lucide="compass" class="icon-inline"></i>
+    <span>{% trans "सबै पाठ्यक्रमहरू" %}</span>
+  </a>
+
+  <a href="{% url 'examinations:list' %}" class="sidebar-nav-item {% if active_tab == 'exams' %}active{% endif %}">
+    <i data-lucide="file-check-2" class="icon-inline"></i>
+    <span>{% trans "अनलाइन परीक्षाहरू" %}</span>
+  </a>
+
+  <a href="{% url 'examinations:my_results' %}" class="sidebar-nav-item {% if active_tab == 'results' %}active{% endif %}">
+    <i data-lucide="award" class="icon-inline"></i>
+    <span>{% trans "परीक्षा नतिजा" %}</span>
+  </a>
+
+  <a href="{% url 'analytics:announcements' %}" class="sidebar-nav-item {% if active_tab == 'announcements' %}active{% endif %}">
+    <i data-lucide="bell" class="icon-inline"></i>
+    <span>{% trans "सूचना तथा तालिका" %}</span>
+  </a>
+
+  <hr class="my-2 border-color">
+
+  <div class="text-uppercase text-secondary fw-semibold mb-2" style="font-size: 0.7rem; letter-spacing: 0.05em; padding-left: 0.75rem;">
+    {% trans "सेटिङ्स" %}
+  </div>
+
+  <a href="{% url 'accounts:profile' %}" class="sidebar-nav-item {% if active_tab == 'profile' %}active{% endif %}">
+    <i data-lucide="user-cog" class="icon-inline"></i>
+    <span>{% trans "मेरो प्रोफाइल" %}</span>
+  </a>
+
+  <a href="{% url 'accounts:logout' %}" class="sidebar-nav-item text-danger">
+    <i data-lucide="log-out" class="icon-inline"></i>
+    <span>{% trans "लग-आउट" %}</span>
+  </a>
+</aside>

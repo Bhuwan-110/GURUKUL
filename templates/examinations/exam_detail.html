@@ -1,0 +1,110 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ exam.get_title }} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "गृहपृष्ठ" %}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'examinations:list' %}">{% trans "परीक्षाहरू" %}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ exam.get_title }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <!-- Exam Overview (Left 8 cols) -->
+    <div class="col-lg-8">
+      <div class="gurukul-card p-4 p-md-5 mb-4 border" style="border-top: 4px solid var(--color-royal-blue) !important;">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="badge-custom badge-student">{{ exam.get_exam_type_display }}</span>
+          <span class="badge-custom badge-warning">{{ exam.course.get_title }}</span>
+        </div>
+
+        <h2 class="fw-bold text-primary mb-3">{{ exam.get_title }}</h2>
+        <p class="text-secondary lead fs-6 mb-4">{{ exam.get_description|default:_("यस परीक्षाले तपाईंको विषयगत ज्ञान र समय व्यवस्थापन क्षमताको यथार्थ मूल्यांकन गर्दछ।") }}</p>
+
+        <!-- Exam Parameters Grid -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-md-3">
+            <div class="p-3 rounded border text-center" style="background-color: var(--bg-surface-secondary);">
+              <div class="text-secondary small mb-1">{% trans "कुल समय" %}</div>
+              <div class="fw-bold fs-5 text-primary">{{ exam.duration_minutes }} {% trans "मिनेट" %}</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <div class="p-3 rounded border text-center" style="background-color: var(--bg-surface-secondary);">
+              <div class="text-secondary small mb-1">{% trans "कुल प्रश्नहरू" %}</div>
+              <div class="fw-bold fs-5 text-primary">{{ exam.questions.count }}</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <div class="p-3 rounded border text-center" style="background-color: var(--bg-surface-secondary);">
+              <div class="text-secondary small mb-1">{% trans "उत्तीर्णाङ्क (Pass %)" %}</div>
+              <div class="fw-bold fs-5 text-primary">{{ exam.pass_percentage }}%</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <div class="p-3 rounded border text-center" style="background-color: var(--bg-surface-secondary);">
+              <div class="text-secondary small mb-1">{% trans "नेगेटिभ मार्किङ" %}</div>
+              <div class="fw-bold fs-5 {% if exam.negative_marking > 0 %}text-danger{% else %}text-primary{% endif %}">
+                {% if exam.negative_marking > 0 %}-{{ exam.negative_marking }}{% else %}०.००{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <h5 class="fw-bold text-primary mb-2">{% trans "महत्वपूर्ण निर्देशनहरू (Exam Instructions):" %}</h5>
+        <ul class="text-secondary small mb-4" style="line-height: 1.8;">
+          <li>{% trans "परीक्षा सुरु भएपछि टाइमर निरन्तर चल्नेछ, समय सकिएपछि प्रणालीले स्वतः उत्तरहरू बुझाउनेछ।" %}</li>
+          <li>{% trans "प्रत्येक प्रश्नका लागि दिएका विकल्पहरू मध्ये सबैभन्दा उपयुक्त विकल्प रोज्नुहोस्।" %}</li>
+          <li>{% trans "दायाँतर्फको प्रश्न प्यालेट प्रयोग गरी कुनै पनि प्रश्नमा सिधै जान सकिनेछ।" %}</li>
+          <li>{% trans "सबै प्रश्नहरूको उत्तर दिइसकेपछि 'परीक्षा बुझाउनुहोस्' बटन थिच्नुहोस्।" %}</li>
+        </ul>
+
+        <a href="{% url 'examinations:take_exam' exam.pk %}" class="btn btn-primary btn-lg w-100 py-3 shadow-md fw-bold">
+          <i data-lucide="play-circle" class="icon-inline"></i>
+          <span>{% trans "अहिले परीक्षा सुरु गर्नुहोस् (Start Exam Now)" %}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: Past Attempts -->
+    <div class="col-lg-4">
+      <div class="gurukul-card mb-4">
+        <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
+          <i data-lucide="history" class="icon-inline text-blue"></i>
+          <span>{% trans "तपाईंका अघिल्ला नतिजा" %}</span>
+        </h5>
+
+        <div class="d-flex flex-column gap-3">
+          {% for attempt in user_attempts %}
+            <div class="p-3 rounded border" style="background-color: var(--bg-surface-secondary);">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="badge-custom {% if attempt.is_passed %}badge-success{% else %}badge-admin{% endif %}">
+                  {% if attempt.is_passed %}{% trans "उत्तीर्ण (Passed)" %}{% else %}{% trans "अनुत्तीर्ण (Failed)" %}{% endif %}
+                </span>
+                <span class="fw-bold fs-6 text-primary">{{ attempt.percentage }}%</span>
+              </div>
+              <div class="text-secondary small mb-2">
+                <span>{{ attempt.started_at|date:"M d, Y H:i" }}</span>
+              </div>
+              <a href="{% url 'examinations:result_detail' attempt.pk %}" class="btn btn-sm btn-outline-custom w-100 py-1">
+                {% trans "नतिजा समीक्षा हेर्नुहोस्" %} <i data-lucide="arrow-right" class="icon-inline"></i>
+              </a>
+            </div>
+          {% empty %}
+            <div class="text-center py-4 text-secondary small">
+              <i data-lucide="info" class="icon-inline mb-2 text-blue"></i>
+              <p class="mb-0">{% trans "तपाईंले अहिलेसम्म यो परीक्षा दिनुभएको छैन।" %}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

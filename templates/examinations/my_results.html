@@ -1,0 +1,80 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "मेरो परीक्षा नतिजा" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="app-container">
+  {% include 'base/sidebar.html' with active_tab='results' %}
+
+  <div class="app-main">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">{% trans "मेरो परीक्षा नतिजा इतिहास" %}</h3>
+        <p class="text-secondary small mb-0">{% trans "तपाईंले दिनुभएका सम्पूर्ण परीक्षाहरूको प्राप्ताङ्क र विस्तृत विश्लेषण" %}</p>
+      </div>
+      <a href="{% url 'examinations:list' %}" class="btn btn-primary btn-sm">
+        <i data-lucide="file-check-2" class="icon-inline"></i>
+        <span>{% trans "नयाँ परीक्षा दिनुहोस्" %}</span>
+      </a>
+    </div>
+
+    <div class="gurukul-table-wrapper">
+      <table class="gurukul-table">
+        <thead>
+          <tr>
+            <th>{% trans "परीक्षाको नाम" %}</th>
+            <th>{% trans "पाठ्यक्रम" %}</th>
+            <th>{% trans "मिति" %}</th>
+            <th>{% trans "प्राप्ताङ्क" %}</th>
+            <th>{% trans "प्रतिशत" %}</th>
+            <th>{% trans "स्थिति" %}</th>
+            <th class="text-end">{% trans "कार्य" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for session in sessions %}
+            <tr>
+              <td>
+                <span class="fw-bold text-primary">{{ session.exam.get_title }}</span>
+                <span class="d-block small text-secondary">{{ session.exam.get_exam_type_display }}</span>
+              </td>
+              <td>{{ session.exam.course.get_title }}</td>
+              <td>{{ session.submitted_at|date:"M d, Y H:i" }}</td>
+              <td>
+                <span class="fw-bold">{{ session.score_obtained }}</span> / {{ session.total_score }}
+              </td>
+              <td>
+                <span class="fw-bold {% if session.is_passed %}text-success{% else %}text-danger{% endif %}">
+                  {{ session.percentage }}%
+                </span>
+              </td>
+              <td>
+                <span class="badge-custom {% if session.is_passed %}badge-success{% else %}badge-admin{% endif %}">
+                  {% if session.is_passed %}{% trans "उत्तीर्ण" %}{% else %}{% trans "अनुत्तीर्ण" %}{% endif %}
+                </span>
+              </td>
+              <td class="text-end">
+                <a href="{% url 'examinations:result_detail' session.pk %}" class="btn btn-sm btn-outline-custom">
+                  {% trans "नतिजा हेर्नुहोस्" %} <i data-lucide="chevron-right" class="icon-inline"></i>
+                </a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="7" class="text-center py-5 text-secondary">
+                <i data-lucide="file-x" class="icon-inline mb-2" style="width: 36px; height: 36px;"></i>
+                <div class="fw-bold text-primary mb-1">{% trans "कुनै परीक्षा नतिजा उपलब्ध छैन" %}</div>
+                <p class="small mb-3">{% trans "तपाईंले अहिलेसम्म कुनै परीक्षा पूरा गर्नुभएको छैन।" %}</p>
+                <a href="{% url 'examinations:list' %}" class="btn btn-primary btn-sm">
+                  {% trans "परीक्षाहरू हेर्नुहोस्" %}
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

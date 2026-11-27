@@ -1,0 +1,433 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "गृहपृष्ठ"
+msgstr "गृहपृष्ठ"
+
+msgid "पाठ्यक्रमहरू"
+msgstr "पाठ्यक्रमहरू"
+
+msgid "परीक्षाहरू"
+msgstr "परीक्षाहरू"
+
+msgid "ड्यासबोर्ड"
+msgstr "ड्यासबोर्ड"
+
+msgid "लग-इन"
+msgstr "लग-इन"
+
+msgid "दर्ता हुनुहोस्"
+msgstr "दर्ता हुनुहोस्"
+
+msgid "विद्यार्थी दर्ता"
+msgstr "विद्यार्थी दर्ता"
+
+msgid "मेरो ड्यासबोर्ड"
+msgstr "मेरो ड्यासबोर्ड"
+
+msgid "भर्ना भएका पाठ्यक्रम"
+msgstr "भर्ना भएका पाठ्यक्रम"
+
+msgid "परीक्षा नतिजाहरू"
+msgstr "परीक्षा नतिजाहरू"
+
+msgid "मेरो प्रोफाइल"
+msgstr "मेरो प्रोफाइल"
+
+msgid "लग-आउट"
+msgstr "लग-आउट"
+
+msgid "हाम्रो बारेमा"
+msgstr "हाम्रो बारेमा"
+
+msgid "सम्पर्क"
+msgstr "सम्पर्क"
+
+msgid "सूचना तथा तालिका"
+msgstr "सूचना तथा तालिका"
+
+msgid "सबै पाठ्यक्रमहरू"
+msgstr "सबै पाठ्यक्रमहरू"
+
+msgid "उपलब्ध पाठ्यक्रमहरू"
+msgstr "उपलब्ध पाठ्यक्रमहरू"
+
+msgid "अनलाइन परीक्षाहरू"
+msgstr "अनलाइन परीक्षाहरू"
+
+msgid "परीक्षा सुरु गर्नुहोस्"
+msgstr "परीक्षा सुरु गर्नुहोस्"
+
+msgid "परीक्षा बुझाउनुहोस्"
+msgstr "परीक्षा बुझाउनुहोस्"
+
+msgid "अध्ययन गर्नुहोस्"
+msgstr "अध्ययन गर्नुहोस्"
+
+msgid "नयाँ खाता दर्ता गर्नुहोस्"
+msgstr "नयाँ खाता दर्ता गर्नुहोस्"
+
+msgid "पासवर्ड"
+msgstr "पासवर्ड"
+
+msgid "इमेल ठेगाना"
+msgstr "इमेल ठेगाना"
+
+msgid "पहिलो नाम"
+msgstr "पहिलो नाम"
+
+msgid "थर (Last Name)"
+msgstr "थर (Last Name)"
+
+msgid "प्रयोगकर्ता नाम (Username)"
+msgstr "प्रयोगकर्ता नाम (Username)"
+
+msgid "भूमिका (Role)"
+msgstr "भूमिका (Role)"
+
+msgid "कक्षा / संस्था"
+msgstr "कक्षा / संस्था"
+
+msgid "मोबाइल नम्बर"
+msgstr "मोबाइल नम्बर"
+
+msgid "खाता सिर्जना गर्नुहोस्"
+msgstr "खाता सिर्जना गर्नुहोस्"
+
+msgid "पहिले नै खाता छ?"
+msgstr "पहिले नै खाता छ?"
+
+msgid "यहाँ लग-इन गर्नुहोस्"
+msgstr "यहाँ लग-इन गर्नुहोस्"
+
+msgid "नयाँ हुनुहुन्छ?"
+msgstr "नयाँ हुनुहुन्छ?"
+
+msgid "नयाँ खाता खोल्नुहोस्"
+msgstr "नयाँ खाता खोल्नुहोस्"
+
+msgid "बधाई छ! तपाईं उत्तीर्ण हुनुभएको छ।"
+msgstr "बधाई छ! तपाईं उत्तीर्ण हुनुभएको छ।"
+
+msgid "पुनः प्रयास आवश्यक छ (Needs Improvement)"
+msgstr "पुनः प्रयास आवश्यक छ (Needs Improvement)"
+
+msgid "प्राप्ताङ्क"
+msgstr "प्राप्ताङ्क"
+
+msgid "प्रतिशत (Percentage)"
+msgstr "प्रतिशत (Percentage)"
+
+msgid "लागेको समय"
+msgstr "लागेको समय"
+
+msgid "पुनः परीक्षा दिनुहोस् (Retake)"
+msgstr "पुनः परीक्षा दिनुहोस् (Retake)"
+
+msgid "ड्यासबोर्डमा जानुहोस्"
+msgstr "ड्यासबोर्डमा जानुहोस्"
+
+msgid "विस्तृत उत्तर समीक्षा तथा व्याख्या (Answer Review)"
+msgstr "विस्तृत उत्तर समीक्षा तथा व्याख्या (Answer Review)"
+
+msgid "सही उत्तर (+1)"
+msgstr "सही उत्तर (+1)"
+
+msgid "गलत उत्तर"
+msgstr "गलत उत्तर"
+
+msgid "उत्तर नदिएको (Unattempted)"
+msgstr "उत्तर नदिएको (Unattempted)"
+
+msgid "प्राप्त अङ्क:"
+msgstr "प्राप्त अङ्क:"
+
+msgid "समाधान तथा व्याख्या (Explanation):"
+msgstr "समाधान तथा व्याख्या (Explanation):"
+
+msgid "प्रश्न प्यालेट (Question Palette)"
+msgstr "प्रश्न प्यालेट (Question Palette)"
+
+msgid "उत्तर दिइएको (Answered)"
+msgstr "उत्तर दिइएको (Answered)"
+
+msgid "बाँकी प्रश्न (Unanswered)"
+msgstr "बाँकी प्रश्न (Unanswered)"
+
+msgid "बाँकी समय:"
+msgstr "बाँकी समय:"
+
+msgid "शीघ्र पहुँच"
+msgstr "शीघ्र पहुँच"
+
+msgid "शैक्षिक कार्यक्रमहरू"
+msgstr "शैक्षिक कार्यक्रमहरू"
+
+msgid "सम्पर्क तथा सहयोग"
+msgstr "सम्पर्क तथा सहयोग"
+
+msgid "सर्वाधिकार सुरक्षित।"
+msgstr "सर्वाधिकार सुरक्षित।"
+
+msgid "खोज्नुहोस्"
+msgstr "खोज्नुहोस्"
+
+msgid "पाठ्यक्रम वा विषय खोज्नुहोस्..."
+msgstr "पाठ्यक्रम वा विषय खोज्नुहोस्..."
+
+msgid "विधा:"
+msgstr "विधा:"
+
+msgid "सबै"
+msgstr "सबै"
+
+msgid "अभ्यास (Practice)"
+msgstr "अभ्यास (Practice)"
+
+msgid "नमुना (Mock)"
+msgstr "नमुना (Mock)"
+
+msgid "आवधिक (Term)"
+msgstr "आवधिक (Term)"
+
+msgid "विवरण हेर्नुहोस्"
+msgstr "विवरण हेर्नुहोस्"
+
+msgid "विवरण तथा परीक्षा"
+msgstr "विवरण तथा परीक्षा"
+
+msgid "मिनेट"
+msgstr "मिनेट"
+
+msgid "प्रश्न"
+msgstr "प्रश्न"
+
+msgid "प्रश्नहरू"
+msgstr "प्रश्नहरू"
+
+msgid "हप्ता"
+msgstr "हप्ता"
+
+msgid "विषय"
+msgstr "विषय"
+
+msgid "विषयहरू"
+msgstr "विषयहरू"
+
+msgid "शिक्षक:"
+msgstr "शिक्षक:"
+
+msgid "अवधि:"
+msgstr "अवधि:"
+
+msgid "विषयहरू:"
+msgstr "विषयहरू:"
+
+msgid "निःशुल्क भर्ना हुनुहोस् (Enroll)"
+msgstr "निःशुल्क भर्ना हुनुहोस् (Enroll)"
+
+msgid "भर्ना हुन लग-इन गर्नुहोस्"
+msgstr "भर्ना हुन लग-इन गर्नुहोस्"
+
+msgid "पाठ्यक्रम तथा अध्ययन सामग्री (Curriculum)"
+msgstr "पाठ्यक्रम तथा अध्ययन सामग्री (Curriculum)"
+
+msgid "इकाई / अध्याय"
+msgstr "इकाई / अध्याय"
+
+msgid "सम्बन्धित परीक्षाहरू"
+msgstr "सम्बन्धित परीक्षाहरू"
+
+msgid "परीक्षा दिनुहोस्"
+msgstr "परीक्षा दिनुहोस्"
+
+msgid "डाउनलोड गर्नुहोस् (PDF)"
+msgstr "डाउनलोड गर्नुहोस् (PDF)"
+
+msgid "पाठ्यक्रममा फर्कनुहोस्"
+msgstr "पाठ्यक्रममा फर्कनुहोस्"
+
+msgid "मेरा भर्ना भएका पाठ्यक्रमहरू"
+msgstr "मेरा भर्ना भएका पाठ्यक्रमहरू"
+
+msgid "थप पाठ्यक्रम खोज्नुहोस्"
+msgstr "थप पाठ्यक्रम खोज्नुहोस्"
+
+msgid "प्रगति (Progress)"
+msgstr "प्रगति (Progress)"
+
+msgid "अध्ययन जारी राख्नुहोस्"
+msgstr "अध्ययन जारी राख्नुहोस्"
+
+msgid "अनलाइन परीक्षाहरू (Online Examinations)"
+msgstr "अनलाइन परीक्षाहरू (Online Examinations)"
+
+msgid "कुल समय"
+msgstr "कुल समय"
+
+msgid "कुल प्रश्नहरू"
+msgstr "कुल प्रश्नहरू"
+
+msgid "उत्तीर्णाङ्क (Pass %)"
+msgstr "उत्तीर्णाङ्क (Pass %)"
+
+msgid "नेगेटिभ मार्किङ"
+msgstr "नेगेटिभ मार्किङ"
+
+msgid "महत्वपूर्ण निर्देशनहरू (Exam Instructions):"
+msgstr "महत्वपूर्ण निर्देशनहरू (Exam Instructions):"
+
+msgid "अहिले परीक्षा सुरु गर्नुहोस् (Start Exam Now)"
+msgstr "अहिले परीक्षा सुरु गर्नुहोस् (Start Exam Now)"
+
+msgid "तपाईंका अघिल्ला नतिजा"
+msgstr "तपाईंका अघिल्ला नतिजा"
+
+msgid "उत्तीर्ण (Passed)"
+msgstr "उत्तीर्ण (Passed)"
+
+msgid "अनुत्तीर्ण (Failed)"
+msgstr "अनुत्तीर्ण (Failed)"
+
+msgid "नतिजा समीक्षा हेर्नुहोस्"
+msgstr "नतिजा समीक्षा हेर्नुहोस्"
+
+msgid "सम्पूर्ण परीक्षा सम्पन्न गरी बुझाउनुहोस्"
+msgstr "सम्पूर्ण परीक्षा सम्पन्न गरी बुझाउनुहोस्"
+
+msgid "मेरो परीक्षा नतिजा इतिहास"
+msgstr "मेरो परीक्षा नतिजा इतिहास"
+
+msgid "परीक्षाको नाम"
+msgstr "परीक्षाको नाम"
+
+msgid "पाठ्यक्रम"
+msgstr "पाठ्यक्रम"
+
+msgid "मिति"
+msgstr "मिति"
+
+msgid "स्थिति"
+msgstr "स्थिति"
+
+msgid "कार्य"
+msgstr "कार्य"
+
+msgid "नतिजा हेर्नुहोस्"
+msgstr "नतिजा हेर्नुहोस्"
+
+msgid "नयाँ परीक्षा दिनुहोस्"
+msgstr "नयाँ परीक्षा दिनुहोस्"
+
+msgid "मेरो प्रोफाइल र सेटिङ्स"
+msgstr "मेरो प्रोफाइल र सेटिङ्स"
+
+msgid "परिवर्तनहरू सुरक्षित गर्नुहोस्"
+msgstr "परिवर्तनहरू सुरक्षित गर्नुहोस्"
+
+msgid "रद्द गर्नुहोस्"
+msgstr "रद्द गर्नुहोस्"
+
+msgid "दर्ता मिति:"
+msgstr "दर्ता मिति:"
+
+msgid "विद्यार्थी आईडी:"
+msgstr "विद्यार्थी आईडी:"
+
+msgid "अन्तिम लग-इन:"
+msgstr "अन्तिम लग-इन:"
+
+msgid "नमस्ते,"
+msgstr "नमस्ते,"
+
+msgid "सक्रिय कक्षाहरू"
+msgstr "सक्रिय कक्षाहरू"
+
+msgid "सम्पन्न परीक्षाहरू"
+msgstr "सम्पन्न परीक्षाहरू"
+
+msgid "अभ्यास तथा नमुना टेस्ट"
+msgstr "अभ्यास तथा नमुना टेस्ट"
+
+msgid "औसत प्राप्ताङ्क (Average)"
+msgstr "औसत प्राप्ताङ्क (Average)"
+
+msgid "समग्र प्रदर्शन"
+msgstr "समग्र प्रदर्शन"
+
+msgid "उत्तीर्ण दर (Pass Rate)"
+msgstr "उत्तीर्ण दर (Pass Rate)"
+
+msgid "सफलता दर"
+msgstr "सफलता दर"
+
+msgid "परीक्षा प्रगति तथा नतिजा ग्राफ (Chart.js)"
+msgstr "परीक्षा प्रगति तथा नतिजा ग्राफ (Chart.js)"
+
+msgid "आगामी परीक्षाहरू"
+msgstr "आगामी परीक्षाहरू"
+
+msgid "मेरा सक्रिय पाठ्यक्रमहरू"
+msgstr "मेरा सक्रिय पाठ्यक्रमहरू"
+
+msgid "पढ्नुहोस्"
+msgstr "पढ्नुहोस्"
+
+msgid "सबै हेर्नुहोस्"
+msgstr "सबै हेर्नुहोस्"
+
+msgid "सबै सूचना"
+msgstr "सबै सूचना"
+
+msgid "सूचना तथा शैक्षिक तालिका (Announcements & Routines)"
+msgstr "सूचना तथा शैक्षिक तालिका (Announcements & Routines)"
+
+msgid "परीक्षा तालिका, नतिजा प्रकाशन तथा संस्थागत घोषणाहरू"
+msgstr "परीक्षा तालिका, नतिजा प्रकाशन तथा संस्थागत घोषणाहरू"
+
+msgid "परीक्षा सूचना"
+msgstr "परीक्षा सूचना"
+
+msgid "तालिका (Routines)"
+msgstr "तालिका (Routines)"
+
+msgid "सामान्य"
+msgstr "सामान्य"
+
+msgid "हाम्रो दृष्टिकोण (Vision)"
+msgstr "हाम्रो दृष्टिकोण (Vision)"
+
+msgid "मुख्य विशेषताहरू"
+msgstr "मुख्य विशेषताहरू"
+
+msgid "सम्पर्क गर्नुहोस्"
+msgstr "सम्पर्क गर्नुहोस्"
+
+msgid "कार्यालय ठेगाना"
+msgstr "कार्यालय ठेगाना"
+
+msgid "इमेल सम्पर्क"
+msgstr "इमेल सम्पर्क"
+
+msgid "तपाईंको नाम"
+msgstr "तपाईंको नाम"
+
+msgid "पुरा नाम"
+msgstr "पुरा नाम"
+
+msgid "विषय"
+msgstr "विषय"
+
+msgid "सन्देशको विषय"
+msgstr "सन्देशको विषय"
+
+msgid "सन्देश"
+msgstr "सन्देश"
+
+msgid "तपाईंको सन्देश यहाँ लेख्नुहोस्..."
+msgstr "तपाईंको सन्देश यहाँ लेख्नुहोस्..."
+
+msgid "सन्देश पठाउनुहोस्"
+msgstr "सन्देश पठाउनुहोस्"

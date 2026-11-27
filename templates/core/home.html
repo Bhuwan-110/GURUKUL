@@ -1,0 +1,270 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "गृहपृष्ठ" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-5 border-bottom" style="background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-body) 100%);">
+  <div class="container py-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 border shadow-xs" style="background-color: var(--bg-surface-secondary); font-size: 0.8rem;">
+          <span class="badge rounded-pill bg-navy text-gold">{% trans "नयाँ" %}</span>
+          <span class="text-secondary">{% trans "नेपालकै आधुनिक द्विभाषिक शैक्षिक मञ्च" %}</span>
+        </div>
+
+        <h1 class="display-5 fw-bold mb-3 lh-sm text-primary">
+          {% if IS_NEPALI %}
+            उत्कृष्ट सिकाइ र आधुनिक <span class="text-blue">अनलाइन परीक्षा</span> प्रणाली
+          {% else %}
+            Excellence in Learning & Modern <span class="text-blue">Online Examinations</span>
+          {% endif %}
+        </h1>
+
+        <p class="lead text-secondary mb-4" style="font-size: 1.125rem;">
+          {% trans "SEE, +२ विज्ञान तथा व्यवस्थापन, इन्जिनियरिङ प्रवेश परीक्षा र लोकसेवा आयोगका लागि स्तरिय पाठ्यसामग्री, डिजिटल नोटहरू र तत्काल नतिजासहितका अनलाइन परीक्षाहरू।" %}
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a href="{% url 'courses:list' %}" class="btn btn-primary px-4 py-2">
+            <i data-lucide="book-open" class="icon-inline"></i>
+            <span>{% trans "पाठ्यक्रमहरू हेर्नुहोस्" %}</span>
+          </a>
+          <a href="{% url 'examinations:list' %}" class="btn btn-outline-custom px-4 py-2">
+            <i data-lucide="file-check-2" class="icon-inline text-blue"></i>
+            <span>{% trans "नमुना परीक्षा दिनुहोस्" %}</span>
+          </a>
+        </div>
+
+        <!-- Metric badges -->
+        <div class="row g-3 mt-4 pt-2">
+          <div class="col-4">
+            <div class="fw-bold fs-4 text-primary">१००%</div>
+            <div class="text-secondary small">{% trans "पाठ्यक्रम अनुकूल" %}</div>
+          </div>
+          <div class="col-4">
+            <div class="fw-bold fs-4 text-primary">तत्काल</div>
+            <div class="text-secondary small">{% trans "स्वचालित नतिजा" %}</div>
+          </div>
+          <div class="col-4">
+            <div class="fw-bold fs-4 text-primary">नेपाली / EN</div>
+            <div class="text-secondary small">{% trans "पूर्ण द्विभाषिक" %}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="gurukul-card shadow-lg p-4 border" style="border-top: 4px solid var(--color-royal-blue) !important;">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="fw-bold mb-0">{% trans "शीघ्र परीक्षा पहुँच" %}</h5>
+            <span class="badge-custom badge-success">
+              <i data-lucide="radio" class="icon-inline"></i> Live
+            </span>
+          </div>
+          <p class="text-secondary small mb-3">
+            {% trans "अहिले उपलब्ध अभ्यास परीक्षा सुरु गर्नुहोस् र आफ्नो तयारी जाँच्नुहोस्।" %}
+          </p>
+
+          <div class="d-flex flex-column gap-2 mb-4">
+            {% for exam in upcoming_exams|slice:":2" %}
+              <div class="p-3 rounded border" style="background-color: var(--bg-surface-secondary);">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                  <h6 class="fw-semibold mb-0 text-primary">{{ exam.get_title }}</h6>
+                  <span class="badge-custom badge-student" style="font-size: 0.7rem;">{{ exam.get_exam_type_display }}</span>
+                </div>
+                <div class="text-secondary small d-flex align-items-center gap-3">
+                  <span><i data-lucide="clock" class="icon-inline me-1"></i>{{ exam.duration_minutes }} {% trans "मिनेट" %}</span>
+                  <span><i data-lucide="help-circle" class="icon-inline me-1"></i>{{ exam.questions.count }} {% trans "प्रश्न" %}</span>
+                </div>
+                <a href="{% url 'examinations:detail' exam.pk %}" class="btn btn-sm btn-primary w-100 mt-2">
+                  {% trans "परीक्षा सुरु गर्नुहोस्" %}
+                </a>
+              </div>
+            {% empty %}
+              <div class="text-center py-4 text-secondary small">
+                {% trans "कुनै सक्रिय परीक्षा फेला परेन।" %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="text-center">
+            <a href="{% url 'examinations:list' %}" class="small fw-semibold text-blue text-decoration-none">
+              {% trans "सबै परीक्षाहरू हेर्नुहोस्" %} <i data-lucide="arrow-right" class="icon-inline"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories & Programs Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">{% trans "लोकप्रिय शैक्षिक विधाहरू" %}</h3>
+        <p class="text-secondary small mb-0">{% trans "तपाईंको आवश्यकता अनुसारको शैक्षिक क्षेत्र छनौट गर्नुहोस्" %}</p>
+      </div>
+      <a href="{% url 'courses:list' %}" class="btn btn-outline-custom btn-sm">
+        {% trans "सबै विधा" %} <i data-lucide="chevron-right" class="icon-inline"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for cat in categories %}
+        <div class="col-md-6 col-lg-3">
+          <a href="{% url 'courses:list' %}?category={{ cat.slug }}" class="text-decoration-none">
+            <div class="gurukul-card gurukul-card-hover h-100 p-4 text-center">
+              <div class="navbar-brand-icon mx-auto mb-3" style="width: 52px; height: 52px; font-size: 1.5rem;">
+                <i data-lucide="{{ cat.icon|default:'book-open' }}"></i>
+              </div>
+              <h5 class="fw-bold mb-1 text-primary">{{ cat.get_name }}</h5>
+              <p class="text-secondary small mb-0">{{ cat.description|truncatewords:8 }}</p>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured Courses Section -->
+<section class="py-5" style="background-color: var(--bg-surface-secondary);">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">{% trans "प्रमुख पाठ्यक्रमहरू" %}</h3>
+        <p class="text-secondary small mb-0">{% trans "अनुभवी शिक्षकहरूद्वारा तयार पारिएका स्तरिय कक्षाहरू" %}</p>
+      </div>
+      <a href="{% url 'courses:list' %}" class="btn btn-primary btn-sm">
+        {% trans "सबै पाठ्यक्रमहरू" %} <i data-lucide="arrow-right" class="icon-inline"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for course in featured_courses %}
+        <div class="col-md-6 col-lg-4">
+          <div class="gurukul-card gurukul-card-hover h-100 d-flex flex-column p-0 overflow-hidden">
+            <div class="p-4 flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-custom badge-student">{{ course.category.get_name }}</span>
+                <span class="badge-custom badge-warning">{{ course.get_level_display }}</span>
+              </div>
+              <h5 class="fw-bold mb-2">
+                <a href="{% url 'courses:detail' course.slug %}" class="text-primary text-decoration-none">
+                  {{ course.get_title }}
+                </a>
+              </h5>
+              <p class="text-secondary small mb-3">
+                {{ course.get_description|truncatewords:16 }}
+              </p>
+              <div class="text-secondary small d-flex align-items-center gap-3">
+                <span><i data-lucide="user" class="icon-inline me-1 text-blue"></i>{{ course.instructor.display_name }}</span>
+                <span><i data-lucide="calendar" class="icon-inline me-1 text-gold"></i>{{ course.duration_weeks }} {% trans "हप्ता" %}</span>
+              </div>
+            </div>
+            <div class="p-3 border-top d-flex align-items-center justify-content-between" style="background-color: var(--bg-surface);">
+              <span class="text-secondary small">{{ course.subjects.count }} {% trans "विषयहरू" %}</span>
+              <a href="{% url 'courses:detail' course.slug %}" class="btn btn-sm btn-outline-custom">
+                {% trans "विवरण हेर्नुहोस्" %} <i data-lucide="chevron-right" class="icon-inline"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12 text-center py-5">
+          <p class="text-secondary">{% trans "पाठ्यक्रमहरू छिट्टै थपिँदैछन्।" %}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Why GuRuKuL Platform Features -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center max-w-700 mx-auto mb-5">
+      <h3 class="fw-bold mb-2">{% trans "किन GuRuKuL शिक्षा नै छनौट गर्ने?" %}</h3>
+      <p class="text-secondary">{% trans "परम्परागत सिकाइ र आधुनिक प्रविधिको अनुपम संगम" %}</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="gurukul-card text-center h-100 p-4">
+          <div class="navbar-brand-icon mx-auto mb-3" style="width: 48px; height: 48px;">
+            <i data-lucide="file-text"></i>
+          </div>
+          <h5 class="fw-bold mb-2">{% trans "डिजिटल पाठ्यसामग्री" %}</h5>
+          <p class="text-secondary small mb-0">{% trans "प्रत्येक अध्यायका लागि प्रमाणित PDF नोटहरू र अन्तरक्रियात्मक गाइडहरू।" %}</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="gurukul-card text-center h-100 p-4">
+          <div class="navbar-brand-icon mx-auto mb-3" style="width: 48px; height: 48px;">
+            <i data-lucide="timer"></i>
+          </div>
+          <h5 class="fw-bold mb-2">{% trans "समयबद्ध अनलाइन परीक्षा" %}</h5>
+          <p class="text-secondary small mb-0">{% trans "वास्तविक परीक्षाको अनुभव दिने काउन्टडाउन टाइमर र प्रश्न प्यालेट।" %}</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="gurukul-card text-center h-100 p-4">
+          <div class="navbar-brand-icon mx-auto mb-3" style="width: 48px; height: 48px;">
+            <i data-lucide="pie-chart"></i>
+          </div>
+          <h5 class="fw-bold mb-2">{% trans "गहिरो नतिजा विश्लेषण" %}</h5>
+          <p class="text-secondary small mb-0">{% trans "प्रत्येक प्रश्नको व्याख्या र विषयगत कमजोरी पत्ता लगाउने चार्टहरू।" %}</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="gurukul-card text-center h-100 p-4">
+          <div class="navbar-brand-icon mx-auto mb-3" style="width: 48px; height: 48px;">
+            <i data-lucide="languages"></i>
+          </div>
+          <h5 class="fw-bold mb-2">{% trans "नेपाली र अंग्रेजी भाषा" %}</h5>
+          <p class="text-secondary small mb-0">{% trans "एक क्लिकमा सम्पूर्ण प्रणाली र सामग्री नेपाली वा अंग्रेजीमा रूपान्तरण।" %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest Announcements Section -->
+{% if announcements %}
+<section class="py-5 border-top" style="background-color: var(--bg-card);">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">{% trans "ताजा सूचना तथा तालिका" %}</h3>
+        <p class="text-secondary small mb-0">{% trans "परीक्षा, नतिजा तथा शैक्षिक घोषणाहरू" %}</p>
+      </div>
+      <a href="{% url 'analytics:announcements' %}" class="btn btn-outline-custom btn-sm">
+        {% trans "सबै सूचनाहरू" %} <i data-lucide="arrow-right" class="icon-inline"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for notice in announcements %}
+        <div class="col-md-4">
+          <div class="gurukul-card h-100 p-4 border {% if notice.is_urgent %}border-danger{% endif %}">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge-custom {% if notice.is_urgent %}badge-admin{% else %}badge-student{% endif %}">
+                {{ notice.get_category_display }}
+              </span>
+              <small class="text-secondary">{{ notice.published_at|date:"M d, Y" }}</small>
+            </div>
+            <h5 class="fw-bold mb-2 text-primary">{{ notice.get_title }}</h5>
+            <p class="text-secondary small mb-0">{{ notice.get_content|truncatewords:20 }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

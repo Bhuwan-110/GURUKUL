@@ -1,0 +1,153 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ course.get_title }} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "गृहपृष्ठ" %}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'courses:list' %}">{% trans "पाठ्यक्रमहरू" %}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ course.get_title }}</li>
+    </ol>
+  </nav>
+
+  <!-- Course Hero Banner -->
+  <div class="gurukul-card p-4 p-md-5 mb-4 border" style="border-left: 5px solid var(--color-royal-blue) !important;">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-8">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="badge-custom badge-student">{{ course.category.get_name }}</span>
+          <span class="badge-custom badge-warning">{{ course.get_level_display }}</span>
+        </div>
+        <h2 class="fw-bold text-primary mb-3">{{ course.get_title }}</h2>
+        <p class="text-secondary lead fs-6 mb-4">{{ course.get_description }}</p>
+
+        <div class="d-flex flex-wrap align-items-center gap-4 text-secondary small">
+          <div class="d-flex align-items-center gap-2">
+            <i data-lucide="user-check" class="icon-inline text-blue"></i>
+            <span><strong>{% trans "शिक्षक:" %}</strong> {{ course.instructor.display_name }}</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i data-lucide="clock" class="icon-inline text-gold"></i>
+            <span><strong>{% trans "अवधि:" %}</strong> {{ course.duration_weeks }} {% trans "हप्ता" %}</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i data-lucide="book-open" class="icon-inline text-blue"></i>
+            <span><strong>{% trans "विषयहरू:" %}</strong> {{ course.subjects.count }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 text-lg-end">
+        {% if user.is_authenticated %}
+          {% if is_enrolled %}
+            <div class="p-3 rounded border text-center mb-2" style="background-color: var(--color-success-bg);">
+              <i data-lucide="check-circle-2" class="text-success mb-1" style="width: 28px; height: 28px;"></i>
+              <div class="fw-bold text-success">{% trans "तपाईं यस पाठ्यक्रममा भर्ना हुनुहुन्छ" %}</div>
+              <small class="text-secondary">{% trans "पाठ्यसामग्रीहरू तल अध्ययन गर्नुहोस्" %}</small>
+            </div>
+          {% else %}
+            <a href="{% url 'courses:enroll' course.slug %}" class="btn btn-primary btn-lg w-100 shadow-md">
+              <i data-lucide="user-plus" class="icon-inline"></i>
+              <span>{% trans "निःशुल्क भर्ना हुनुहोस् (Enroll)" %}</span>
+            </a>
+          {% endif %}
+        {% else %}
+          <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-primary btn-lg w-100 shadow-md">
+            <i data-lucide="log-in" class="icon-inline"></i>
+            <span>{% trans "भर्ना हुन लग-इन गर्नुहोस्" %}</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Syllabus & Subjects (Left 8 cols) -->
+    <div class="col-lg-8">
+      <h4 class="fw-bold mb-3">{% trans "पाठ्यक्रम तथा अध्ययन सामग्री (Curriculum)" %}</h4>
+
+      {% for subject in course.subjects.all %}
+        <div class="gurukul-card mb-3 p-0 overflow-hidden">
+          <div class="p-3 d-flex align-items-center justify-content-between border-bottom" style="background-color: var(--bg-surface-secondary);">
+            <div class="d-flex align-items-center gap-2">
+              <i data-lucide="book" class="icon-inline text-blue"></i>
+              <h5 class="fw-bold mb-0 text-primary">{{ subject.get_name }}</h5>
+              {% if subject.code %}<span class="badge bg-secondary small">{{ subject.code }}</span>{% endif %}
+            </div>
+            <span class="small text-secondary">{{ subject.chapters.count }} {% trans "इकाई / अध्याय" %}</span>
+          </div>
+
+          <div class="p-3">
+            {% for chapter in subject.chapters.all %}
+              <div class="mb-3 last-mb-0">
+                <div class="fw-semibold text-primary mb-2 small d-flex align-items-center gap-2">
+                  <i data-lucide="folder" class="icon-inline text-gold"></i>
+                  <span>{{ chapter.get_title }}</span>
+                </div>
+
+                <div class="d-flex flex-column gap-2 ms-3">
+                  {% for material in chapter.materials.all %}
+                    <div class="p-2 px-3 rounded border d-flex align-items-center justify-content-between" style="background-color: var(--bg-surface);">
+                      <div class="d-flex align-items-center gap-2">
+                        <i data-lucide="{% if material.material_type == 'pdf' %}file-text{% elif material.material_type == 'video' %}video{% else %}book-marked{% endif %}" class="icon-inline text-blue"></i>
+                        <span class="fw-medium small text-primary">{{ material.get_title }}</span>
+                        <span class="badge-custom badge-student" style="font-size: 0.65rem;">{{ material.get_material_type_display }}</span>
+                      </div>
+                      <a href="{% url 'courses:material_detail' material.pk %}" class="btn btn-sm btn-outline-custom py-1 px-2">
+                        {% trans "अध्ययन गर्नुहोस्" %} <i data-lucide="arrow-right" class="icon-inline"></i>
+                      </a>
+                    </div>
+                  {% empty %}
+                    <small class="text-secondary fst-italic">{% trans "यस अध्यायका लागि सामग्री तयारीमा छ।" %}</small>
+                  {% endfor %}
+                </div>
+              </div>
+            {% empty %}
+              <p class="text-secondary small mb-0">{% trans "यस विषयका अध्यायहरू छिट्टै थपिँदैछन्।" %}</p>
+            {% endfor %}
+          </div>
+        </div>
+      {% empty %}
+        <div class="gurukul-card text-center py-4">
+          <p class="text-secondary small mb-0">{% trans "यस पाठ्यक्रमका विषय सूची छिट्टै उपलब्ध हुनेछ।" %}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Right Sidebar (Exams linked to this course) -->
+    <div class="col-lg-4">
+      <div class="gurukul-card mb-4">
+        <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
+          <i data-lucide="file-check-2" class="icon-inline text-blue"></i>
+          <span>{% trans "सम्बन्धित परीक्षाहरू" %}</span>
+        </h5>
+        
+        <div class="d-flex flex-column gap-3">
+          {% for exam in course.exams.all %}
+            <div class="p-3 rounded border" style="background-color: var(--bg-surface-secondary);">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <h6 class="fw-semibold mb-0 text-primary">{{ exam.get_title }}</h6>
+                <span class="badge-custom badge-student" style="font-size: 0.68rem;">{{ exam.get_exam_type_display }}</span>
+              </div>
+              <div class="text-secondary small mb-2 d-flex align-items-center gap-2">
+                <span><i data-lucide="clock" class="icon-inline me-1"></i>{{ exam.duration_minutes }} मिनेट</span>
+                <span>•</span>
+                <span>{{ exam.questions.count }} प्रश्न</span>
+              </div>
+              <a href="{% url 'examinations:detail' exam.pk %}" class="btn btn-sm btn-primary w-100">
+                {% trans "परीक्षा दिनुहोस्" %}
+              </a>
+            </div>
+          {% empty %}
+            <p class="text-secondary small mb-0">{% trans "यस पाठ्यक्रमसँग जोडिएको परीक्षा हाल उपलब्ध छैन।" %}</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

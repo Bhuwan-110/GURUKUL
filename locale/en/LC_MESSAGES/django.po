@@ -1,0 +1,433 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "गृहपृष्ठ"
+msgstr "Home"
+
+msgid "पाठ्यक्रमहरू"
+msgstr "Courses"
+
+msgid "परीक्षाहरू"
+msgstr "Examinations"
+
+msgid "ड्यासबोर्ड"
+msgstr "Dashboard"
+
+msgid "लग-इन"
+msgstr "Login"
+
+msgid "दर्ता हुनुहोस्"
+msgstr "Register"
+
+msgid "विद्यार्थी दर्ता"
+msgstr "Student Registration"
+
+msgid "मेरो ड्यासबोर्ड"
+msgstr "My Dashboard"
+
+msgid "भर्ना भएका पाठ्यक्रम"
+msgstr "Enrolled Courses"
+
+msgid "परीक्षा नतिजाहरू"
+msgstr "Exam Results"
+
+msgid "मेरो प्रोफाइल"
+msgstr "My Profile"
+
+msgid "लग-आउट"
+msgstr "Logout"
+
+msgid "हाम्रो बारेमा"
+msgstr "About Us"
+
+msgid "सम्पर्क"
+msgstr "Contact"
+
+msgid "सूचना तथा तालिका"
+msgstr "Notices & Routines"
+
+msgid "सबै पाठ्यक्रमहरू"
+msgstr "All Courses"
+
+msgid "उपलब्ध पाठ्यक्रमहरू"
+msgstr "Available Courses"
+
+msgid "अनलाइन परीक्षाहरू"
+msgstr "Online Exams"
+
+msgid "परीक्षा सुरु गर्नुहोस्"
+msgstr "Start Exam"
+
+msgid "परीक्षा बुझाउनुहोस्"
+msgstr "Submit Exam"
+
+msgid "अध्ययन गर्नुहोस्"
+msgstr "Study Now"
+
+msgid "नयाँ खाता दर्ता गर्नुहोस्"
+msgstr "Create New Account"
+
+msgid "पासवर्ड"
+msgstr "Password"
+
+msgid "इमेल ठेगाना"
+msgstr "Email Address"
+
+msgid "पहिलो नाम"
+msgstr "First Name"
+
+msgid "थर (Last Name)"
+msgstr "Last Name"
+
+msgid "प्रयोगकर्ता नाम (Username)"
+msgstr "Username"
+
+msgid "भूमिका (Role)"
+msgstr "Role"
+
+msgid "कक्षा / संस्था"
+msgstr "Class / Institution"
+
+msgid "मोबाइल नम्बर"
+msgstr "Mobile Number"
+
+msgid "खाता सिर्जना गर्नुहोस्"
+msgstr "Create Account"
+
+msgid "पहिले नै खाता छ?"
+msgstr "Already have an account?"
+
+msgid "यहाँ लग-इन गर्नुहोस्"
+msgstr "Login here"
+
+msgid "नयाँ हुनुहुन्छ?"
+msgstr "New user?"
+
+msgid "नयाँ खाता खोल्नुहोस्"
+msgstr "Register new account"
+
+msgid "बधाई छ! तपाईं उत्तीर्ण हुनुभएको छ।"
+msgstr "Congratulations! You have passed."
+
+msgid "पुनः प्रयास आवश्यक छ (Needs Improvement)"
+msgstr "Needs Improvement"
+
+msgid "प्राप्ताङ्क"
+msgstr "Score Obtained"
+
+msgid "प्रतिशत (Percentage)"
+msgstr "Percentage"
+
+msgid "लागेको समय"
+msgstr "Time Taken"
+
+msgid "पुनः परीक्षा दिनुहोस् (Retake)"
+msgstr "Retake Exam"
+
+msgid "ड्यासबोर्डमा जानुहोस्"
+msgstr "Go to Dashboard"
+
+msgid "विस्तृत उत्तर समीक्षा तथा व्याख्या (Answer Review)"
+msgstr "Detailed Answer Review & Explanations"
+
+msgid "सही उत्तर (+1)"
+msgstr "Correct Answer (+1)"
+
+msgid "गलत उत्तर"
+msgstr "Incorrect Answer"
+
+msgid "उत्तर नदिएको (Unattempted)"
+msgstr "Unattempted"
+
+msgid "प्राप्त अङ्क:"
+msgstr "Marks Awarded:"
+
+msgid "समाधान तथा व्याख्या (Explanation):"
+msgstr "Solution & Explanation:"
+
+msgid "प्रश्न प्यालेट (Question Palette)"
+msgstr "Question Palette"
+
+msgid "उत्तर दिइएको (Answered)"
+msgstr "Answered"
+
+msgid "बाँकी प्रश्न (Unanswered)"
+msgstr "Unanswered"
+
+msgid "बाँकी समय:"
+msgstr "Time Remaining:"
+
+msgid "शीघ्र पहुँच"
+msgstr "Quick Access"
+
+msgid "शैक्षिक कार्यक्रमहरू"
+msgstr "Academic Programs"
+
+msgid "सम्पर्क तथा सहयोग"
+msgstr "Contact & Support"
+
+msgid "सर्वाधिकार सुरक्षित।"
+msgstr "All Rights Reserved."
+
+msgid "खोज्नुहोस्"
+msgstr "Search"
+
+msgid "पाठ्यक्रम वा विषय खोज्नुहोस्..."
+msgstr "Search courses or subjects..."
+
+msgid "विधा:"
+msgstr "Category:"
+
+msgid "सबै"
+msgstr "All"
+
+msgid "अभ्यास (Practice)"
+msgstr "Practice"
+
+msgid "नमुना (Mock)"
+msgstr "Mock Test"
+
+msgid "आवधिक (Term)"
+msgstr "Term Exam"
+
+msgid "विवरण हेर्नुहोस्"
+msgstr "View Details"
+
+msgid "विवरण तथा परीक्षा"
+msgstr "Details & Exam"
+
+msgid "मिनेट"
+msgstr "Minutes"
+
+msgid "प्रश्न"
+msgstr "Questions"
+
+msgid "प्रश्नहरू"
+msgstr "Questions"
+
+msgid "हप्ता"
+msgstr "Weeks"
+
+msgid "विषय"
+msgstr "Subjects"
+
+msgid "विषयहरू"
+msgstr "Subjects"
+
+msgid "शिक्षक:"
+msgstr "Instructor:"
+
+msgid "अवधि:"
+msgstr "Duration:"
+
+msgid "विषयहरू:"
+msgstr "Subjects:"
+
+msgid "निःशुल्क भर्ना हुनुहोस् (Enroll)"
+msgstr "Enroll for Free"
+
+msgid "भर्ना हुन लग-इन गर्नुहोस्"
+msgstr "Login to Enroll"
+
+msgid "पाठ्यक्रम तथा अध्ययन सामग्री (Curriculum)"
+msgstr "Curriculum & Study Materials"
+
+msgid "इकाई / अध्याय"
+msgstr "Units / Chapters"
+
+msgid "सम्बन्धित परीक्षाहरू"
+msgstr "Related Examinations"
+
+msgid "परीक्षा दिनुहोस्"
+msgstr "Take Exam"
+
+msgid "डाउनलोड गर्नुहोस् (PDF)"
+msgstr "Download PDF"
+
+msgid "पाठ्यक्रममा फर्कनुहोस्"
+msgstr "Back to Course"
+
+msgid "मेरा भर्ना भएका पाठ्यक्रमहरू"
+msgstr "My Enrolled Courses"
+
+msgid "थप पाठ्यक्रम खोज्नुहोस्"
+msgstr "Explore More Courses"
+
+msgid "प्रगति (Progress)"
+msgstr "Progress"
+
+msgid "अध्ययन जारी राख्नुहोस्"
+msgstr "Continue Learning"
+
+msgid "अनलाइन परीक्षाहरू (Online Examinations)"
+msgstr "Online Examinations"
+
+msgid "कुल समय"
+msgstr "Total Duration"
+
+msgid "कुल प्रश्नहरू"
+msgstr "Total Questions"
+
+msgid "उत्तीर्णाङ्क (Pass %)"
+msgstr "Pass Mark %"
+
+msgid "नेगेटिभ मार्किङ"
+msgstr "Negative Marking"
+
+msgid "महत्वपूर्ण निर्देशनहरू (Exam Instructions):"
+msgstr "Important Exam Instructions:"
+
+msgid "अहिले परीक्षा सुरु गर्नुहोस् (Start Exam Now)"
+msgstr "Start Exam Now"
+
+msgid "तपाईंका अघिल्ला नतिजा"
+msgstr "Your Previous Attempts"
+
+msgid "उत्तीर्ण (Passed)"
+msgstr "Passed"
+
+msgid "अनुत्तीर्ण (Failed)"
+msgstr "Failed"
+
+msgid "नतिजा समीक्षा हेर्नुहोस्"
+msgstr "View Result Review"
+
+msgid "सम्पूर्ण परीक्षा सम्पन्न गरी बुझाउनुहोस्"
+msgstr "Complete & Submit Exam"
+
+msgid "मेरो परीक्षा नतिजा इतिहास"
+msgstr "My Examination History"
+
+msgid "परीक्षाको नाम"
+msgstr "Exam Title"
+
+msgid "पाठ्यक्रम"
+msgstr "Course"
+
+msgid "मिति"
+msgstr "Date"
+
+msgid "स्थिति"
+msgstr "Status"
+
+msgid "कार्य"
+msgstr "Action"
+
+msgid "नतिजा हेर्नुहोस्"
+msgstr "View Result"
+
+msgid "नयाँ परीक्षा दिनुहोस्"
+msgstr "Take New Exam"
+
+msgid "मेरो प्रोफाइल र सेटिङ्स"
+msgstr "My Profile & Settings"
+
+msgid "परिवर्तनहरू सुरक्षित गर्नुहोस्"
+msgstr "Save Changes"
+
+msgid "रद्द गर्नुहोस्"
+msgstr "Cancel"
+
+msgid "दर्ता मिति:"
+msgstr "Joined Date:"
+
+msgid "विद्यार्थी आईडी:"
+msgstr "Student ID:"
+
+msgid "अन्तिम लग-इन:"
+msgstr "Last Login:"
+
+msgid "नमस्ते,"
+msgstr "Hello,"
+
+msgid "सक्रिय कक्षाहरू"
+msgstr "Active Courses"
+
+msgid "सम्पन्न परीक्षाहरू"
+msgstr "Exams Completed"
+
+msgid "अभ्यास तथा नमुना टेस्ट"
+msgstr "Practice & Mock Tests"
+
+msgid "औसत प्राप्ताङ्क (Average)"
+msgstr "Average Score"
+
+msgid "समग्र प्रदर्शन"
+msgstr "Overall Performance"
+
+msgid "उत्तीर्ण दर (Pass Rate)"
+msgstr "Pass Rate"
+
+msgid "सफलता दर"
+msgstr "Success Rate"
+
+msgid "परीक्षा प्रगति तथा नतिजा ग्राफ (Chart.js)"
+msgstr "Exam Progress & Results Graph (Chart.js)"
+
+msgid "आगामी परीक्षाहरू"
+msgstr "Upcoming Examinations"
+
+msgid "मेरा सक्रिय पाठ्यक्रमहरू"
+msgstr "My Active Courses"
+
+msgid "पढ्नुहोस्"
+msgstr "Learn"
+
+msgid "सबै हेर्नुहोस्"
+msgstr "View All"
+
+msgid "सबै सूचना"
+msgstr "All Notices"
+
+msgid "सूचना तथा शैक्षिक तालिका (Announcements & Routines)"
+msgstr "Announcements & Academic Routines"
+
+msgid "परीक्षा तालिका, नतिजा प्रकाशन तथा संस्थागत घोषणाहरू"
+msgstr "Exam routines, result announcements and updates"
+
+msgid "परीक्षा सूचना"
+msgstr "Exam Notices"
+
+msgid "तालिका (Routines)"
+msgstr "Routines"
+
+msgid "सामान्य"
+msgstr "General"
+
+msgid "हाम्रो दृष्टिकोण (Vision)"
+msgstr "Our Vision"
+
+msgid "मुख्य विशेषताहरू"
+msgstr "Key Features"
+
+msgid "सम्पर्क गर्नुहोस्"
+msgstr "Contact Us"
+
+msgid "कार्यालय ठेगाना"
+msgstr "Office Address"
+
+msgid "इमेल सम्पर्क"
+msgstr "Email Contact"
+
+msgid "तपाईंको नाम"
+msgstr "Your Name"
+
+msgid "पुरा नाम"
+msgstr "Full Name"
+
+msgid "विषय"
+msgstr "Subject"
+
+msgid "सन्देशको विषय"
+msgstr "Subject of message"
+
+msgid "सन्देश"
+msgstr "Message"
+
+msgid "तपाईंको सन्देश यहाँ लेख्नुहोस्..."
+msgstr "Write your message here..."
+
+msgid "सन्देश पठाउनुहोस्"
+msgstr "Send Message"

@@ -1,0 +1,64 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "लग-इन" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="gurukul-card shadow-md">
+        <div class="text-center mb-4">
+          <div class="navbar-brand-icon mx-auto mb-2" style="width: 48px; height: 48px;">
+            <i data-lucide="graduation-cap" style="width: 26px; height: 26px;"></i>
+          </div>
+          <h4 class="fw-bold mb-1">{% trans "लग-इन गर्नुहोस्" %}</h4>
+          <p class="text-secondary small mb-0">{% trans "GuRuKuL शिक्षा प्लेटफर्ममा स्वागत छ" %}</p>
+        </div>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger py-2 small mb-3">
+              {{ form.non_field_errors.0 }}
+            </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label for="{{ form.username.id_for_label }}" class="form-label">{% trans "प्रयोगकर्ता नाम वा इमेल" %}</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+              <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <label for="{{ form.password.id_for_label }}" class="form-label">{% trans "पासवर्ड" %}</label>
+            </div>
+            {{ form.password }}
+            {% if form.password.errors %}
+              <div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2 mt-2">
+            <i data-lucide="log-in" class="icon-inline"></i>
+            <span>{% trans "लग-इन गर्नुहोस्" %}</span>
+          </button>
+        </form>
+
+        <hr class="my-4 border-color">
+
+        <div class="text-center small text-secondary">
+          {% trans "नयाँ हुनुहुन्छ?" %}
+          <a href="{% url 'accounts:register' %}" class="fw-semibold text-blue ms-1">
+            {% trans "नयाँ खाता खोल्नुहोस्" %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

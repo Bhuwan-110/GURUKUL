@@ -1,0 +1,144 @@
+{% load i18n static %}
+<nav class="gurukul-navbar">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+    <!-- Brand / Logo -->
+    <a href="{% url 'core:home' %}" class="navbar-brand-gurukul text-decoration-none">
+      <div class="navbar-brand-icon shadow-sm">
+        <i data-lucide="graduation-cap" style="width: 22px; height: 22px;"></i>
+      </div>
+      <div>
+        <span class="d-block lh-1 fw-bold fs-5">{{ PLATFORM_NAME }}</span>
+        <small class="text-secondary fw-normal d-none d-sm-block" style="font-size: 0.725rem;">ज्ञानम् परमं बलम्</small>
+      </div>
+    </a>
+
+    <!-- Center Navigation Links -->
+    <div class="d-none d-md-flex align-items-center gap-1">
+      <a href="{% url 'core:home' %}" class="btn btn-sm btn-link text-decoration-none {% if request.resolver_match.url_name == 'home' %}fw-bold text-blue{% else %}text-secondary{% endif %}">
+        <i data-lucide="home" class="icon-inline me-1"></i>{% trans "गृहपृष्ठ" %}
+      </a>
+      <a href="{% url 'courses:list' %}" class="btn btn-sm btn-link text-decoration-none {% if 'courses' in request.resolver_match.namespaces %}fw-bold text-blue{% else %}text-secondary{% endif %}">
+        <i data-lucide="book-open" class="icon-inline me-1"></i>{% trans "पाठ्यक्रमहरू" %}
+      </a>
+      <a href="{% url 'examinations:list' %}" class="btn btn-sm btn-link text-decoration-none {% if 'examinations' in request.resolver_match.namespaces %}fw-bold text-blue{% else %}text-secondary{% endif %}">
+        <i data-lucide="file-check-2" class="icon-inline me-1"></i>{% trans "परीक्षाहरू" %}
+      </a>
+      {% if user.is_authenticated %}
+      <a href="{% url 'analytics:dashboard' %}" class="btn btn-sm btn-link text-decoration-none {% if 'analytics' in request.resolver_match.namespaces %}fw-bold text-blue{% else %}text-secondary{% endif %}">
+        <i data-lucide="layout-dashboard" class="icon-inline me-1"></i>{% trans "ड्यासबोर्ड" %}
+      </a>
+      {% endif %}
+    </div>
+
+    <!-- Right Controls: Language Switcher, Theme Switcher, User Menu -->
+    <div class="d-flex align-items-center gap-2">
+      <!-- Real Language Switcher -->
+      <div class="dropdown">
+        <button class="btn btn-outline-custom btn-sm dropdown-toggle py-1 px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Language Switcher">
+          <i data-lucide="languages" class="icon-inline me-1 text-blue"></i>
+          <span class="fw-medium">{% if IS_NEPALI %}नेपाली{% else %}English{% endif %}</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+          <li>
+            <form action="{% url 'core:set_language' %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="language" value="ne">
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button type="submit" class="dropdown-item d-flex align-items-center justify-content-between {% if IS_NEPALI %}fw-bold text-blue active{% endif %}">
+                <span>नेपाली (Nepali)</span>
+                {% if IS_NEPALI %}<i data-lucide="check" class="icon-inline"></i>{% endif %}
+              </button>
+            </form>
+          </li>
+          <li>
+            <form action="{% url 'core:set_language' %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="language" value="en">
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button type="submit" class="dropdown-item d-flex align-items-center justify-content-between {% if not IS_NEPALI %}fw-bold text-blue active{% endif %}">
+                <span>English</span>
+                {% if not IS_NEPALI %}<i data-lucide="check" class="icon-inline"></i>{% endif %}
+              </button>
+            </form>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Theme Switcher (Sun / Moon) -->
+      <button type="button" class="btn btn-outline-custom btn-sm theme-toggle-btn py-1 px-2" title="Toggle Theme" aria-label="Toggle dark/light mode">
+        <i data-lucide="sun" class="icon-inline theme-icon-sun d-none text-gold"></i>
+        <i data-lucide="moon" class="icon-inline theme-icon-moon text-blue"></i>
+      </button>
+
+      <!-- User Menu or Auth Buttons -->
+      {% if user.is_authenticated %}
+        <div class="dropdown">
+          <button class="btn btn-outline-custom btn-sm dropdown-toggle d-flex align-items-center gap-2 py-1 px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="rounded-circle bg-navy text-white d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; font-size: 0.8rem; font-weight: 600;">
+              {% if user.first_name %}{{ user.first_name|first|upper }}{% else %}{{ user.username|first|upper }}{% endif %}
+            </div>
+            <span class="d-none d-lg-inline fw-medium">{{ user.display_name }}</span>
+            <span class="badge-custom {{ user.role_badge_class }} d-none d-md-inline" style="font-size: 0.68rem; padding: 0.15rem 0.5rem;">
+              {{ user.get_role_display }}
+            </span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width: 220px;">
+            <li class="px-3 py-2 border-bottom">
+              <div class="fw-bold">{{ user.display_name }}</div>
+              <small class="text-secondary">{{ user.email|default:user.username }}</small>
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{% url 'analytics:dashboard' %}">
+                <i data-lucide="layout-dashboard" class="icon-inline text-blue"></i>
+                {% trans "मेरो ड्यासबोर्ड" %}
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{% url 'courses:my_courses' %}">
+                <i data-lucide="book-marked" class="icon-inline text-blue"></i>
+                {% trans "भर्ना भएका पाठ्यक्रम" %}
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{% url 'examinations:my_results' %}">
+                <i data-lucide="award" class="icon-inline text-blue"></i>
+                {% trans "परीक्षा नतिजाहरू" %}
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{% url 'accounts:profile' %}">
+                <i data-lucide="user" class="icon-inline text-blue"></i>
+                {% trans "प्रोफाइल सम्पादन" %}
+              </a>
+            </li>
+            {% if user.is_staff or user.is_admin_user %}
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-danger" href="{% url 'admin:index' %}" target="_blank">
+                <i data-lucide="shield-check" class="icon-inline"></i>
+                {% trans "प्रशासन प्यानल (Admin)" %}
+              </a>
+            </li>
+            {% endif %}
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-danger" href="{% url 'accounts:logout' %}">
+                <i data-lucide="log-out" class="icon-inline"></i>
+                {% trans "लग-आउट (Logout)" %}
+              </a>
+            </li>
+          </ul>
+        </div>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn-outline-custom btn-sm">
+          <i data-lucide="log-in" class="icon-inline"></i>
+          <span>{% trans "लग-इन" %}</span>
+        </a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm d-none d-sm-inline-flex">
+          <i data-lucide="user-plus" class="icon-inline"></i>
+          <span>{% trans "दर्ता हुनुहोस्" %}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</nav>

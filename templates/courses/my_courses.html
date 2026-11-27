@@ -1,0 +1,77 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "मेरा पाठ्यक्रमहरू" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="app-container">
+  {% include 'base/sidebar.html' with active_tab='my_courses' %}
+
+  <div class="app-main">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">{% trans "मेरा भर्ना भएका पाठ्यक्रमहरू" %}</h3>
+        <p class="text-secondary small mb-0">{% trans "तपाईंले अध्ययन गरिरहनुभएका सक्रिय कक्षाहरू" %}</p>
+      </div>
+      <a href="{% url 'courses:list' %}" class="btn btn-primary btn-sm">
+        <i data-lucide="compass" class="icon-inline"></i>
+        <span>{% trans "थप पाठ्यक्रम खोज्नुहोस्" %}</span>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for enrollment in enrollments %}
+        <div class="col-md-6 col-lg-4">
+          <div class="gurukul-card gurukul-card-hover h-100 d-flex flex-column p-0 overflow-hidden">
+            <div class="p-4 flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-custom badge-student">{{ enrollment.course.category.get_name }}</span>
+                <small class="text-secondary">{{ enrollment.enrolled_at|date:"M d, Y" }}</small>
+              </div>
+
+              <h5 class="fw-bold mb-2">
+                <a href="{% url 'courses:detail' enrollment.course.slug %}" class="text-primary text-decoration-none">
+                  {{ enrollment.course.get_title }}
+                </a>
+              </h5>
+
+              <p class="text-secondary small mb-3">
+                {{ enrollment.course.get_description|truncatewords:16 }}
+              </p>
+
+              <!-- Progress bar -->
+              <div class="mb-2">
+                <div class="d-flex justify-content-between small text-secondary mb-1">
+                  <span>{% trans "प्रगति (Progress)" %}</span>
+                  <span class="fw-bold text-primary">{{ enrollment.progress_percent }}%</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar bg-primary" role="progressbar" style="width: {{ enrollment.progress_percent }}%;" aria-valuenow="{{ enrollment.progress_percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 border-top d-flex align-items-center justify-content-between" style="background-color: var(--bg-surface);">
+              <span class="text-secondary small">{{ enrollment.course.subjects.count }} {% trans "विषय" %}</span>
+              <a href="{% url 'courses:detail' enrollment.course.slug %}" class="btn btn-sm btn-primary">
+                {% trans "अध्ययन जारी राख्नुहोस्" %} <i data-lucide="arrow-right" class="icon-inline"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12 py-5 text-center">
+          <div class="navbar-brand-icon mx-auto mb-3" style="width: 56px; height: 56px;">
+            <i data-lucide="book-open" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h5 class="fw-bold text-primary">{% trans "तपाईं हाल कुनै पाठ्यक्रममा भर्ना हुनुभएको छैन" %}</h5>
+          <p class="text-secondary small">{% trans "SEE, +२, इन्जिनियरिङ वा लोकसेवाका स्तरिय पाठ्यक्रमहरू हेरी आजै अध्ययन सुरु गर्नुहोस्।" %}</p>
+          <a href="{% url 'courses:list' %}" class="btn btn-primary mt-2">
+            {% trans "पाठ्यक्रमहरू अन्वेषण गर्नुहोस्" %}
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

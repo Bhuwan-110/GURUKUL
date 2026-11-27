@@ -1,0 +1,65 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "सम्पर्क" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="gurukul-card p-4 p-md-5">
+        <h3 class="fw-bold mb-2">{% trans "सम्पर्क गर्नुहोस्" %}</h3>
+        <p class="text-secondary mb-4">{% trans "तपाईंका जिज्ञासा, सुझाव वा प्राविधिक सहयोगका लागि हामी सधैँ तत्पर छौँ।" %}</p>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div class="p-3 rounded border h-100" style="background-color: var(--bg-surface-secondary);">
+              <div class="d-flex align-items-center gap-2 mb-2 text-primary fw-bold">
+                <i data-lucide="map-pin" class="icon-inline text-blue"></i>
+                <span>{% trans "कार्यालय ठेगाना" %}</span>
+              </div>
+              <p class="text-secondary small mb-0">पुतलीसडक, काठमाडौँ, नेपाल (Putalisadak, Kathmandu)</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 rounded border h-100" style="background-color: var(--bg-surface-secondary);">
+              <div class="d-flex align-items-center gap-2 mb-2 text-primary fw-bold">
+                <i data-lucide="mail" class="icon-inline text-blue"></i>
+                <span>{% trans "इमेल सम्पर्क" %}</span>
+              </div>
+              <p class="text-secondary small mb-0">support@gurukul.edu.np<br>info@gurukul.edu.np</p>
+            </div>
+          </div>
+        </div>
+
+        <form method="post" action="{% url 'core:contact' %}">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">{% trans "तपाईंको नाम" %}</label>
+              <input type="text" class="form-control" placeholder="{% trans 'पुरा नाम' %}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{% trans "इमेल ठेगाना" %}</label>
+              <input type="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">{% trans "विषय" %}</label>
+              <input type="text" class="form-control" placeholder="{% trans 'सन्देशको विषय' %}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">{% trans "सन्देश" %}</label>
+              <textarea class="form-control" rows="4" placeholder="{% trans 'तपाईंको सन्देश यहाँ लेख्नुहोस्...' %}" required></textarea>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary mt-3" onclick="alert('धन्यवाद! तपाईंको सन्देश प्राप्त भयो। Thank you! Your message has been received.');">
+            <i data-lucide="send" class="icon-inline"></i>
+            <span>{% trans "सन्देश पठाउनुहोस्" %}</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

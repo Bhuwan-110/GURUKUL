@@ -1,0 +1,136 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "परीक्षा नतिजा" %} | {{ exam.get_title }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "गृहपृष्ठ" %}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'examinations:list' %}">{% trans "परीक्षाहरू" %}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'examinations:detail' exam.pk %}">{{ exam.get_title }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{% trans "नतिजा विवरण" %}</li>
+    </ol>
+  </nav>
+
+  <!-- Performance Scorecard Card -->
+  <div class="gurukul-card p-4 p-md-5 mb-4 border text-center" style="border-top: 5px solid {% if session.is_passed %}var(--color-success){% else %}var(--color-danger){% endif %} !important;">
+    <div class="mb-3">
+      {% if session.is_passed %}
+        <div class="rounded-circle d-inline-flex align-items-center justify-content-center p-3 mb-2" style="background-color: var(--color-success-bg);">
+          <i data-lucide="award" class="text-success" style="width: 48px; height: 48px;"></i>
+        </div>
+        <h2 class="fw-bold text-success mb-1">{% trans "बधाई छ! तपाईं उत्तीर्ण हुनुभएको छ।" %}</h2>
+        <p class="text-secondary small mb-0">{% trans "Congratulations! You have passed the examination." %}</p>
+      {% else %}
+        <div class="rounded-circle d-inline-flex align-items-center justify-content-center p-3 mb-2" style="background-color: var(--color-danger-bg);">
+          <i data-lucide="alert-circle" class="text-danger" style="width: 48px; height: 48px;"></i>
+        </div>
+        <h2 class="fw-bold text-danger mb-1">{% trans "पुनः प्रयास आवश्यक छ (Needs Improvement)" %}</h2>
+        <p class="text-secondary small mb-0">{% trans "उत्तीर्णाङ्क प्राप्त हुन सकेन, थप अभ्यास गर्नुहोस्।" %}</p>
+      {% endif %}
+    </div>
+
+    <!-- Metrics Row -->
+    <div class="row g-3 justify-content-center my-3 max-w-700 mx-auto">
+      <div class="col-sm-4">
+        <div class="p-3 rounded border" style="background-color: var(--bg-surface-secondary);">
+          <div class="text-secondary small mb-1">{% trans "प्राप्ताङ्क" %}</div>
+          <div class="fw-bold fs-4 text-primary">{{ session.score_obtained }} / {{ session.total_score }}</div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="p-3 rounded border" style="background-color: var(--bg-surface-secondary);">
+          <div class="text-secondary small mb-1">{% trans "प्रतिशत (Percentage)" %}</div>
+          <div class="fw-bold fs-4 {% if session.is_passed %}text-success{% else %}text-danger{% endif %}">{{ session.percentage }}%</div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="p-3 rounded border" style="background-color: var(--bg-surface-secondary);">
+          <div class="text-secondary small mb-1">{% trans "लागेको समय" %}</div>
+          <div class="fw-bold fs-4 text-primary">{{ session.duration_taken_minutes }} {% trans "मिनेट" %}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="{% url 'examinations:take_exam' exam.pk %}" class="btn btn-outline-custom">
+        <i data-lucide="rotate-ccw" class="icon-inline"></i>
+        <span>{% trans "पुनः परीक्षा दिनुहोस् (Retake)" %}</span>
+      </a>
+      <a href="{% url 'analytics:dashboard' %}" class="btn btn-primary">
+        <i data-lucide="layout-dashboard" class="icon-inline"></i>
+        <span>{% trans "ड्यासबोर्डमा जानुहोस्" %}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Detailed Question-by-Question Review -->
+  <div class="mb-4">
+    <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+      <i data-lucide="list-checks" class="icon-inline text-blue"></i>
+      <span>{% trans "विस्तृत उत्तर समीक्षा तथा व्याख्या (Answer Review)" %}</span>
+    </h4>
+
+    <div class="d-flex flex-column gap-3">
+      {% for sa in student_answers %}
+        <div class="gurukul-card p-4 border {% if sa.is_correct %}border-success{% elif sa.selected_option %}border-danger{% else %}border-secondary{% endif %}">
+          <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+            <span class="badge-custom {% if sa.is_correct %}badge-success{% elif sa.selected_option %}badge-admin{% else %}badge-warning{% endif %}">
+              {% trans "प्रश्न नं." %} {{ forloop.counter }} — 
+              {% if sa.is_correct %}
+                {% trans "सही उत्तर (+1)" %}
+              {% elif sa.selected_option %}
+                {% trans "गलत उत्तर" %} ({{ sa.marks_awarded }})
+              {% else %}
+                {% trans "उत्तर नदिएको (Unattempted)" %}
+              {% endif %}
+            </span>
+            <span class="small text-secondary">
+              {% trans "प्राप्त अङ्क:" %} <strong>{{ sa.marks_awarded }}</strong>
+            </span>
+          </div>
+
+          <div class="fw-semibold text-primary mb-3 fs-6">
+            {{ sa.question.get_question_text }}
+          </div>
+
+          <!-- Options status review -->
+          <div class="d-flex flex-column gap-2 mb-3">
+            {% for opt in sa.question.options.all %}
+              <div class="p-2 px-3 rounded border d-flex align-items-center justify-content-between small
+                {% if opt.is_correct %}
+                  bg-success text-white fw-bold
+                {% elif opt == sa.selected_option and not opt.is_correct %}
+                  bg-danger text-white fw-bold
+                {% else %}
+                  bg-surface text-secondary
+                {% endif %}">
+                <span>{{ opt.get_option_text }}</span>
+                {% if opt.is_correct %}
+                  <span class="badge bg-white text-success small">{% trans "सही उत्तर (Correct)" %}</span>
+                {% elif opt == sa.selected_option %}
+                  <span class="badge bg-white text-danger small">{% trans "तपाईंको छनौट (Your Choice)" %}</span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Explanation Box -->
+          {% if sa.question.get_explanation %}
+            <div class="p-3 rounded border" style="background-color: var(--bg-surface-secondary);">
+              <div class="fw-bold small text-primary mb-1 d-flex align-items-center gap-1">
+                <i data-lucide="help-circle" class="icon-inline text-blue"></i>
+                <span>{% trans "समाधान तथा व्याख्या (Explanation):" %}</span>
+              </div>
+              <div class="small text-secondary">{{ sa.question.get_explanation }}</div>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

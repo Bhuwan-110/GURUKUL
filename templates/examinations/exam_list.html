@@ -1,0 +1,85 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "अनलाइन परीक्षाहरू" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">{% trans "अनलाइन परीक्षाहरू (Online Examinations)" %}</h2>
+      <p class="text-secondary small mb-0">{% trans "अभ्यास परीक्षा, नमुना परीक्षा र आवधिक मूल्यांकनमा सहभागी हुनुहोस्" %}</p>
+    </div>
+
+    <!-- Type filter pills -->
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'examinations:list' %}" class="btn btn-sm {% if not selected_type %}btn-navy{% else %}btn-outline-custom{% endif %}">
+        {% trans "सबै" %}
+      </a>
+      <a href="{% url 'examinations:list' %}?type=practice" class="btn btn-sm {% if selected_type == 'practice' %}btn-navy{% else %}btn-outline-custom{% endif %}">
+        {% trans "अभ्यास (Practice)" %}
+      </a>
+      <a href="{% url 'examinations:list' %}?type=mock" class="btn btn-sm {% if selected_type == 'mock' %}btn-navy{% else %}btn-outline-custom{% endif %}">
+        {% trans "नमुना (Mock)" %}
+      </a>
+      <a href="{% url 'examinations:list' %}?type=term" class="btn btn-sm {% if selected_type == 'term' %}btn-navy{% else %}btn-outline-custom{% endif %}">
+        {% trans "आवधिक (Term)" %}
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for exam in exams %}
+      <div class="col-md-6 col-lg-4">
+        <div class="gurukul-card gurukul-card-hover h-100 d-flex flex-column p-0 overflow-hidden">
+          <div class="p-4 flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge-custom badge-student">{{ exam.get_exam_type_display }}</span>
+              <span class="badge-custom badge-warning">
+                <i data-lucide="clock" class="icon-inline"></i> {{ exam.duration_minutes }} {% trans "मिनेट" %}
+              </span>
+            </div>
+
+            <h5 class="fw-bold mb-2">
+              <a href="{% url 'examinations:detail' exam.pk %}" class="text-primary text-decoration-none">
+                {{ exam.get_title }}
+              </a>
+            </h5>
+
+            <p class="text-secondary small mb-3">
+              {{ exam.get_description|truncatewords:16|default:exam.course.get_title }}
+            </p>
+
+            <div class="d-flex align-items-center justify-content-between small text-secondary py-2 px-3 rounded border mb-2" style="background-color: var(--bg-surface-secondary);">
+              <span><i data-lucide="help-circle" class="icon-inline me-1 text-blue"></i>{{ exam.questions.count }} {% trans "प्रश्नहरू" %}</span>
+              <span><i data-lucide="award" class="icon-inline me-1 text-gold"></i>{{ exam.pass_percentage }}% {% trans "उत्तीर्णाङ्क" %}</span>
+            </div>
+
+            {% if exam.negative_marking > 0 %}
+              <div class="small text-danger d-flex align-items-center gap-1 mb-2">
+                <i data-lucide="alert-triangle" class="icon-inline"></i>
+                <span>{% trans "नेगेटिभ मार्किङ:" %} -{{ exam.negative_marking }}</span>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="p-3 border-top d-flex align-items-center justify-content-between" style="background-color: var(--bg-surface);">
+            <span class="small text-secondary">{{ exam.course.get_title|truncatechars:20 }}</span>
+            <a href="{% url 'examinations:detail' exam.pk %}" class="btn btn-sm btn-primary">
+              {% trans "विवरण तथा परीक्षा" %} <i data-lucide="arrow-right" class="icon-inline"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 py-5 text-center">
+        <div class="navbar-brand-icon mx-auto mb-3" style="width: 56px; height: 56px;">
+          <i data-lucide="file-x" style="width: 28px; height: 28px;"></i>
+        </div>
+        <h5 class="fw-bold text-primary">{% trans "कुनै परीक्षा फेला परेन" %}</h5>
+        <p class="text-secondary small">{% trans "कृपया अन्य प्रकारको परीक्षा छनौट गर्नुहोस्।" %}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

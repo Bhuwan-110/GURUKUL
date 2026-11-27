@@ -1,0 +1,123 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "मेरो प्रोफाइल" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="app-container">
+  {% include 'base/sidebar.html' with active_tab='profile' %}
+
+  <div class="app-main">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">{% trans "मेरो प्रोफाइल र सेटिङ्स" %}</h3>
+        <p class="text-secondary small mb-0">{% trans "तपाईंको व्यक्तिगत विवरण तथा प्राथमिकताहरू सम्पादन गर्नुहोस्" %}</p>
+      </div>
+      <span class="badge-custom {{ user.role_badge_class }}">
+        {{ user.get_role_display }}
+      </span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="gurukul-card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label">{% trans "पहिलो नाम" %}</label>
+                {{ form.first_name }}
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">{% trans "थर (Last Name)" %}</label>
+                {{ form.last_name }}
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label">{% trans "इमेल ठेगाना" %}</label>
+                {{ form.email }}
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">{% trans "मोबाइल नम्बर" %}</label>
+                {{ form.phone }}
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label">{% trans "कक्षा वा संस्था" %}</label>
+                {{ form.institution_or_grade }}
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">{% trans "ठेगाना" %}</label>
+                {{ form.address }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">{% trans "छोटो परिचय (Bio)" %}</label>
+                {{ form.bio }}
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label">{% trans "मनपर्ने थिम" %}</label>
+                {{ form.theme_preference }}
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">{% trans "मनपर्ने भाषा" %}</label>
+                {{ form.language_preference }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">{% trans "प्रोफाइल तस्बिर (Avatar)" %}</label>
+                {{ form.avatar }}
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top d-flex gap-2">
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="save" class="icon-inline"></i>
+                <span>{% trans "परिवर्तनहरू सुरक्षित गर्नुहोस्" %}</span>
+              </button>
+              <a href="{% url 'analytics:dashboard' %}" class="btn btn-outline-custom">
+                {% trans "रद्द गर्नुहोस्" %}
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <!-- Account Summary Card -->
+        <div class="gurukul-card mb-4">
+          <div class="text-center py-2">
+            <div class="rounded-circle bg-navy text-white mx-auto d-flex align-items-center justify-content-center fw-bold fs-4 mb-3" style="width: 72px; height: 72px;">
+              {% if user.first_name %}{{ user.first_name|first|upper }}{% else %}{{ user.username|first|upper }}{% endif %}
+            </div>
+            <h5 class="fw-bold mb-1">{{ user.display_name }}</h5>
+            <p class="text-secondary small mb-2">{{ user.email|default:user.username }}</p>
+            <span class="badge-custom {{ user.role_badge_class }}">
+              {{ user.get_role_display }}
+            </span>
+          </div>
+
+          <hr class="my-3 border-color">
+
+          <div class="small text-secondary d-flex flex-column gap-2">
+            <div class="d-flex justify-content-between">
+              <span>{% trans "दर्ता मिति:" %}</span>
+              <span class="fw-medium text-primary">{{ user.date_joined|date:"M d, Y" }}</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span>{% trans "विद्यार्थी आईडी:" %}</span>
+              <span class="fw-medium text-primary">{{ user.student_id|default:"-" }}</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span>{% trans "अन्तिम लग-इन:" %}</span>
+              <span class="fw-medium text-primary">{{ user.last_login|date:"M d, Y H:i"|default:"-" }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'base/base.html' %}
+{% load i18n static %}
+
+{% block title %}{{ material.get_title }} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "गृहपृष्ठ" %}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'courses:list' %}">{% trans "पाठ्यक्रमहरू" %}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'courses:detail' course.slug %}">{{ course.get_title }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ material.get_title }}</li>
+    </ol>
+  </nav>
+
+  <!-- Material Header -->
+  <div class="gurukul-card p-4 mb-4 border d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge-custom badge-student">{{ material.get_material_type_display }}</span>
+        <span class="text-secondary small">{{ subject.get_name }}</span>
+      </div>
+      <h3 class="fw-bold text-primary mb-1">{{ material.get_title }}</h3>
+      <p class="text-secondary small mb-0">{% trans "अपलोड मिति:" %} {{ material.uploaded_at|date:"M d, Y" }}</p>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      {% if material.pdf_file and material.is_downloadable %}
+        <a href="{{ material.pdf_file.url }}" download class="btn btn-outline-custom btn-sm">
+          <i data-lucide="download" class="icon-inline"></i>
+          <span>{% trans "डाउनलोड गर्नुहोस् (PDF)" %}</span>
+        </a>
+      {% endif %}
+      <a href="{% url 'courses:detail' course.slug %}" class="btn btn-navy btn-sm">
+        <i data-lucide="arrow-left" class="icon-inline"></i>
+        <span>{% trans "पाठ्यक्रममा फर्कनुहोस्" %}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Material Reader -->
+  <div class="gurukul-card p-4 mb-4">
+    {% if material.material_type == 'pdf' and material.pdf_file %}
+      <!-- PDF Document Viewer with PDF.js container -->
+      <div class="mb-3 d-flex align-items-center justify-content-between p-2 rounded border" style="background-color: var(--bg-surface-secondary);">
+        <div class="d-flex align-items-center gap-2">
+          <i data-lucide="file-text" class="icon-inline text-blue"></i>
+          <span class="fw-semibold small">{% trans "PDF रिडर (In-Browser Document Viewer)" %}</span>
+        </div>
+        <a href="{{ material.pdf_file.url }}" target="_blank" class="btn btn-sm btn-outline-custom py-1">
+          <i data-lucide="external-link" class="icon-inline"></i> {% trans "नयाँ ट्याबमा खोल्नुहोस्" %}
+        </a>
+      </div>
+
+      <div class="rounded border overflow-hidden" style="min-height: 600px; height: 75vh;">
+        <iframe src="{{ material.pdf_file.url }}" width="100%" height="100%" style="border: none;">
+          <p>{% trans "तपाईंको ब्राउजरले सिधै PDF देखाउन सकेन।" %} <a href="{{ material.pdf_file.url }}">{% trans "यहाँ क्लिक गरी डाउनलोड गर्नुहोस्।" %}</a></p>
+        </iframe>
+      </div>
+
+    {% elif material.material_type == 'video' and material.video_url %}
+      <!-- Video Lecture Viewer -->
+      <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mb-3">
+        <iframe src="{{ material.video_url }}" title="{{ material.get_title }}" allowfullscreen></iframe>
+      </div>
+
+    {% else %}
+      <!-- Digital Notes / Summary -->
+      <div class="study-notes-content text-primary py-2" style="font-size: 1.05rem; line-height: 1.8;">
+        {% if material.content %}
+          {{ material.content|linebreaks }}
+        {% else %}
+          <div class="alert alert-info">
+            {% trans "यस पाठको डिजिटल सारांश उपलब्ध छ। कृपया सम्बन्धित शिक्षकसँग सम्पर्क गर्नुहोस्।" %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

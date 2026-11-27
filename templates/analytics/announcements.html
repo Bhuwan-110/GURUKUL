@@ -1,0 +1,60 @@
+{% extends 'base/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "सूचना तथा तालिका" %} | {{ PLATFORM_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">{% trans "सूचना तथा शैक्षिक तालिका (Announcements & Routines)" %}</h2>
+      <p class="text-secondary small mb-0">{% trans "परीक्षा तालिका, नतिजा प्रकाशन तथा संस्थागत घोषणाहरू" %}</p>
+    </div>
+
+    <!-- Category filter pills -->
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'analytics:announcements' %}" class="btn btn-sm {% if not selected_category %}btn-navy{% else %}btn-outline-custom{% endif %}">
+        {% trans "सबै" %}
+      </a>
+      <a href="{% url 'analytics:announcements' %}?category=exam" class="btn btn-sm {% if selected_category == 'exam' %}btn-navy{% else %}btn-outline-custom{% endif %}">
+        {% trans "परीक्षा सूचना" %}
+      </a>
+      <a href="{% url 'analytics:announcements' %}?category=routine" class="btn btn-sm {% if selected_category == 'routine' %}btn-navy{% else %}btn-outline-custom{% endif %}">
+        {% trans "तालिका (Routines)" %}
+      </a>
+      <a href="{% url 'analytics:announcements' %}?category=general" class="btn btn-sm {% if selected_category == 'general' %}btn-navy{% else %}btn-outline-custom{% endif %}">
+        {% trans "सामान्य" %}
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for notice in announcements %}
+      <div class="col-md-6 col-lg-4">
+        <div class="gurukul-card h-100 p-4 border {% if notice.is_urgent %}border-danger{% endif %} d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge-custom {% if notice.is_urgent %}badge-admin{% else %}badge-student{% endif %}">
+              {{ notice.get_category_display }}
+            </span>
+            <small class="text-secondary">{{ notice.published_at|date:"M d, Y" }}</small>
+          </div>
+
+          <h5 class="fw-bold mb-2 text-primary">{{ notice.get_title }}</h5>
+
+          <p class="text-secondary small flex-grow-1" style="line-height: 1.7;">
+            {{ notice.get_content|linebreaks }}
+          </p>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 py-5 text-center">
+        <div class="navbar-brand-icon mx-auto mb-3" style="width: 56px; height: 56px;">
+          <i data-lucide="bell-off" style="width: 28px; height: 28px;"></i>
+        </div>
+        <h5 class="fw-bold text-primary">{% trans "हाल कुनै सूचना छैन" %}</h5>
+        <p class="text-secondary small">{% trans "कृपया पछि पुनः जाँच गर्नुहोस्।" %}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

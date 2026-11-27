@@ -1,0 +1,72 @@
+{% load i18n %}
+<footer class="mt-auto border-top py-5" style="background-color: var(--bg-card); transition: background-color var(--transition-normal);">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Col 1: Platform Overview -->
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="navbar-brand-icon" style="width: 32px; height: 32px;">
+            <i data-lucide="graduation-cap" style="width: 18px; height: 18px;"></i>
+          </div>
+          <span class="fw-bold fs-5 text-primary">{{ PLATFORM_NAME }}</span>
+        </div>
+        <p class="text-secondary small mb-3">
+          {% trans "नेपालका विद्यार्थीहरूको सर्वाङ्गीण शैक्षिक प्रगतिका लागि आधुनिक पाठ्यक्रम, डिजिटल अध्ययन सामग्री र भरपर्दो अनलाइन परीक्षा प्रणाली।" %}
+        </p>
+        <div class="d-flex align-items-center gap-2 text-secondary small">
+          <i data-lucide="map-pin" class="icon-inline text-blue"></i>
+          <span>काठमाडौँ, नेपाल (Kathmandu, Nepal)</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6 class="fw-bold text-primary mb-3">{% trans "शीघ्र पहुँच" %}</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+          <li><a href="{% url 'core:home' %}" class="text-secondary text-decoration-none hover-blue">{% trans "गृहपृष्ठ" %}</a></li>
+          <li><a href="{% url 'courses:list' %}" class="text-secondary text-decoration-none hover-blue">{% trans "पाठ्यक्रमहरू" %}</a></li>
+          <li><a href="{% url 'examinations:list' %}" class="text-secondary text-decoration-none hover-blue">{% trans "अनलाइन परीक्षा" %}</a></li>
+          <li><a href="{% url 'core:about' %}" class="text-secondary text-decoration-none hover-blue">{% trans "हाम्रो बारेमा" %}</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Academic Programs -->
+      <div class="col-lg-3 col-md-6 col-6">
+        <h6 class="fw-bold text-primary mb-3">{% trans "शैक्षिक कार्यक्रमहरू" %}</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0 text-secondary">
+          <li>SEE / कक्षा १० तयारी (Class 10 SEE)</li>
+          <li>+२ विज्ञान तथा व्यवस्थापन (+2 Science & Mgmt)</li>
+          <li>इन्जिनियरिङ र मेडिकल प्रवेश परीक्षा (Entrance)</li>
+          <li>लोकसेवा आयोग तयारी (Loksewa Aayog)</li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Platform Guarantee -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-primary mb-3">{% trans "सम्पर्क तथा सहयोग" %}</h6>
+        <p class="text-secondary small mb-2">
+          {% trans "कुनै जिज्ञासा वा सहयोग चाहिएमा हामीलाई सम्पर्क गर्नुहोस्।" %}
+        </p>
+        <div class="d-flex align-items-center gap-2 text-secondary small mb-1">
+          <i data-lucide="mail" class="icon-inline text-blue"></i>
+          <span>support@gurukul.edu.np</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 text-secondary small">
+          <i data-lucide="phone" class="icon-inline text-blue"></i>
+          <span>+९७७-०१-५९९००००</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4 border-color">
+
+    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between small text-secondary">
+      <div>© {{ CURRENT_YEAR }} {{ PLATFORM_NAME }}. {% trans "सर्वाधिकार सुरक्षित।" %}</div>
+      <div class="d-flex align-items-center gap-3 mt-2 mt-sm-0">
+        <span>नेपाली / English</span>
+        <span>•</span>
+        <span class="text-gold fw-semibold">ज्ञानम् परमं बलम्</span>
+      </div>
+    </div>
+  </div>
+</footer>
