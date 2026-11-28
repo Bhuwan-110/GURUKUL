@@ -5,9 +5,17 @@ from django.utils.translation import gettext_lazy as _
 
 class User(AbstractUser):
     class Role(models.TextChoices):
-        STUDENT = 'student', _('Student')
-        INSTRUCTOR = 'instructor', _('Instructor')
-        ADMIN = 'admin', _('Administrator')
+        SUPER_ADMIN = 'SUPER_ADMIN', _('Super Admin / प्रशासक')
+        TEACHER = 'TEACHER', _('Teacher / शिक्षक')
+        STUDENT = 'STUDENT', _('Student / विद्यार्थी')
+        # Compatibility aliases for previously saved records:
+        ADMIN_LEGACY = 'admin', _('Super Admin (Legacy)')
+        INSTRUCTOR_LEGACY = 'instructor', _('Teacher (Legacy)')
+        STUDENT_LEGACY = 'student', _('Student (Legacy)')
+
+    # Class-level aliases for backward compatibility
+    Role.INSTRUCTOR = Role.TEACHER
+    Role.ADMIN = Role.SUPER_ADMIN
 
     role = models.CharField(
         max_length=20,
@@ -36,7 +44,7 @@ class User(AbstractUser):
         blank=True,
         null=True,
         unique=True,
-        verbose_name=_('Student / ID Number')
+        verbose_name=_('Student / Employee ID')
     )
     institution_or_grade = models.CharField(
         max_length=120,
@@ -65,6 +73,16 @@ class User(AbstractUser):
         choices=[('ne', _('Nepali')), ('en', _('English'))],
         verbose_name=_('Language Preference')
     )
+    is_verified = models.BooleanField(
+        default=True,
+        verbose_name=_('Email Verified / Active')
+    )
+    verification_token = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True,
+        verbose_name=_('Verification Token')
+    )
 
     class Meta:
         verbose_name = _('User')
@@ -79,15 +97,25 @@ class User(AbstractUser):
 
     @property
     def is_student(self):
-        return self.role == self.Role.STUDENT
+        return self.role in [self.Role.STUDENT, 'student']
+
+    @property
+    def is_teacher(self):
+        return self.role in [self.Role.TEACHER, 'instructor', 'teacher'] or self.is_staff
 
     @property
     def is_instructor(self):
-        return self.role == self.Role.INSTRUCTOR or self.is_staff
+        # Alias for backward compatibility across courses/exams
+        return self.is_teacher
+
+    @property
+    def is_super_admin(self):
+        return self.role in [self.Role.SUPER_ADMIN, 'admin', 'super_admin'] or self.is_superuser
 
     @property
     def is_admin_user(self):
-        return self.role == self.Role.ADMIN or self.is_superuser
+        # Alias for backward compatibility
+        return self.is_super_admin
 
     @property
     def display_name(self):
@@ -95,8 +123,16 @@ class User(AbstractUser):
 
     @property
     def role_badge_class(self):
-        if self.is_admin_user:
+        if self.is_super_admin:
             return 'badge-admin'
-        if self.is_instructor:
+        if self.is_teacher:
             return 'badge-instructor'
         return 'badge-student'
+
+    def get_dashboard_redirect_url(self):
+        """Returns appropriate dashboard route based on user role."""
+        if self.is_super_admin:
+            return 'analytics:dashboard'
+        elif self.is_teacher:
+            return 'analytics:dashboard'
+        return 'analytics:dashboard'

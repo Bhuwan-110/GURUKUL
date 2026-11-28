@@ -2,17 +2,24 @@
 <nav class="gurukul-navbar">
   <div class="container-fluid d-flex align-items-center justify-content-between">
     <!-- Brand / Logo -->
-    <a href="{% url 'core:home' %}" class="navbar-brand-gurukul text-decoration-none">
-      <div class="navbar-brand-icon shadow-sm">
-        <i data-lucide="graduation-cap" style="width: 22px; height: 22px;"></i>
-      </div>
-      <div>
-        <span class="d-block lh-1 fw-bold fs-5">{{ PLATFORM_NAME }}</span>
-        <small class="text-secondary fw-normal d-none d-sm-block" style="font-size: 0.725rem;">ज्ञानम् परमं बलम्</small>
-      </div>
-    </a>
+    <div class="d-flex align-items-center gap-2">
+      <!-- Mobile Hamburger Toggle -->
+      <button class="btn btn-outline-custom btn-sm d-md-none py-1 px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-controls="mobileNavDrawer" aria-label="Toggle navigation">
+        <i data-lucide="menu" class="icon-inline"></i>
+      </button>
 
-    <!-- Center Navigation Links -->
+      <a href="{% url 'core:home' %}" class="navbar-brand-gurukul text-decoration-none">
+        <div class="navbar-brand-icon shadow-sm">
+          <i data-lucide="graduation-cap" style="width: 22px; height: 22px;"></i>
+        </div>
+        <div>
+          <span class="d-block lh-1 fw-bold fs-5">{{ PLATFORM_NAME }}</span>
+          <small class="text-secondary fw-normal d-none d-sm-block" style="font-size: 0.725rem;">ज्ञानम् परमं बलम्</small>
+        </div>
+      </a>
+    </div>
+
+    <!-- Center Navigation Links (Desktop) -->
     <div class="d-none d-md-flex align-items-center gap-1">
       <a href="{% url 'core:home' %}" class="btn btn-sm btn-link text-decoration-none {% if request.resolver_match.url_name == 'home' %}fw-bold text-blue{% else %}text-secondary{% endif %}">
         <i data-lucide="home" class="icon-inline me-1"></i>{% trans "गृहपृष्ठ" %}
@@ -70,7 +77,7 @@
         <i data-lucide="moon" class="icon-inline theme-icon-moon text-blue"></i>
       </button>
 
-      <!-- User Menu or Auth Buttons -->
+      <!-- User Menu or Auth Buttons (Desktop) -->
       {% if user.is_authenticated %}
         <div class="dropdown">
           <button class="btn btn-outline-custom btn-sm dropdown-toggle d-flex align-items-center gap-2 py-1 px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -142,3 +149,100 @@
     </div>
   </div>
 </nav>
+
+<!-- Responsive Mobile Offcanvas Drawer -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
+  <div class="offcanvas-header">
+    <div class="d-flex align-items-center gap-2">
+      <div class="navbar-brand-icon" style="width: 32px; height: 32px;">
+        <i data-lucide="graduation-cap" style="width: 18px; height: 18px;"></i>
+      </div>
+      <div>
+        <h6 class="fw-bold mb-0 text-primary" id="mobileNavDrawerLabel">{{ PLATFORM_NAME }}</h6>
+        <small class="text-secondary" style="font-size: 0.7rem;">ज्ञानम् परमं बलम्</small>
+      </div>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column justify-content-between">
+    <div class="d-flex flex-column gap-2">
+      {% if user.is_authenticated %}
+        <!-- User Badge Card -->
+        <div class="p-3 rounded border mb-3" style="background-color: var(--bg-surface-secondary);">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <div class="rounded-circle bg-navy text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 0.85rem;">
+              {% if user.first_name %}{{ user.first_name|first|upper }}{% else %}{{ user.username|first|upper }}{% endif %}
+            </div>
+            <div>
+              <div class="fw-bold text-primary">{{ user.display_name }}</div>
+              <span class="badge-custom {{ user.role_badge_class }}" style="font-size: 0.65rem;">
+                {{ user.get_role_display }}
+              </span>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="text-uppercase text-secondary fw-semibold mb-1" style="font-size: 0.7rem; letter-spacing: 0.05em;">
+        {% trans "मेनु" %}
+      </div>
+
+      <a href="{% url 'core:home' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+        <i data-lucide="home" class="icon-inline"></i>
+        <span>{% trans "गृहपृष्ठ" %}</span>
+      </a>
+
+      <a href="{% url 'courses:list' %}" class="sidebar-nav-item {% if 'courses' in request.resolver_match.namespaces %}active{% endif %}">
+        <i data-lucide="book-open" class="icon-inline"></i>
+        <span>{% trans "पाठ्यक्रमहरू" %}</span>
+      </a>
+
+      <a href="{% url 'examinations:list' %}" class="sidebar-nav-item {% if 'examinations' in request.resolver_match.namespaces %}active{% endif %}">
+        <i data-lucide="file-check-2" class="icon-inline"></i>
+        <span>{% trans "परीक्षाहरू" %}</span>
+      </a>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'analytics:dashboard' %}" class="sidebar-nav-item {% if 'analytics' in request.resolver_match.namespaces %}active{% endif %}">
+          <i data-lucide="layout-dashboard" class="icon-inline"></i>
+          <span>{% trans "ड्यासबोर्ड" %}</span>
+        </a>
+
+        <a href="{% url 'courses:my_courses' %}" class="sidebar-nav-item">
+          <i data-lucide="book-marked" class="icon-inline"></i>
+          <span>{% trans "भर्ना भएका पाठ्यक्रम" %}</span>
+        </a>
+
+        <a href="{% url 'examinations:my_results' %}" class="sidebar-nav-item">
+          <i data-lucide="award" class="icon-inline"></i>
+          <span>{% trans "परीक्षा नतिजाहरू" %}</span>
+        </a>
+
+        <a href="{% url 'accounts:profile' %}" class="sidebar-nav-item">
+          <i data-lucide="user-cog" class="icon-inline"></i>
+          <span>{% trans "मेरो प्रोफाइल" %}</span>
+        </a>
+      {% endif %}
+    </div>
+
+    <!-- Mobile Bottom Actions -->
+    <div class="pt-3 border-top mt-4 d-flex flex-column gap-2">
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger w-100 btn-sm">
+          <i data-lucide="log-out" class="icon-inline"></i>
+          <span>{% trans "लग-आउट गर्नुहोस्" %}</span>
+        </a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn-outline-custom w-100 btn-sm">
+          <i data-lucide="log-in" class="icon-inline"></i>
+          <span>{% trans "लग-इन" %}</span>
+        </a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary w-100 btn-sm">
+          <i data-lucide="user-plus" class="icon-inline"></i>
+          <span>{% trans "दर्ता हुनुहोस्" %}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>

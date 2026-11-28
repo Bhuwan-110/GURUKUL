@@ -34,8 +34,11 @@
           </div>
 
           <div class="mb-3">
-            <div class="d-flex justify-content-between align-items-center">
-              <label for="{{ form.password.id_for_label }}" class="form-label">{% trans "पासवर्ड" %}</label>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="{{ form.password.id_for_label }}" class="form-label mb-0">{% trans "पासवर्ड" %}</label>
+              <a href="{% url 'accounts:password_reset' %}" class="small text-blue text-decoration-none">
+                {% trans "पासवर्ड बिर्सनुभयो?" %}
+              </a>
             </div>
             {{ form.password }}
             {% if form.password.errors %}

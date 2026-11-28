@@ -24,6 +24,9 @@ msgstr "Register"
 msgid "विद्यार्थी दर्ता"
 msgstr "Student Registration"
 
+msgid "नयाँ खाता दर्ता"
+msgstr "Register New Account"
+
 msgid "मेरो ड्यासबोर्ड"
 msgstr "My Dashboard"
 
@@ -38,6 +41,9 @@ msgstr "My Profile"
 
 msgid "लग-आउट"
 msgstr "Logout"
+
+msgid "लग-आउट गर्नुहोस्"
+msgstr "Log Out"
 
 msgid "हाम्रो बारेमा"
 msgstr "About Us"
@@ -107,6 +113,72 @@ msgstr "New user?"
 
 msgid "नयाँ खाता खोल्नुहोस्"
 msgstr "Register new account"
+
+msgid "पासवर्ड बिर्सनुभयो?"
+msgstr "Forgot Password?"
+
+msgid "पासवर्ड रिसेट गर्नुहोस्"
+msgstr "Reset Password"
+
+msgid "आफ्नो दर्ता गरिएको इमेल ठेगाना प्रविष्ट गर्नुहोस्, हामी पासवर्ड रिसेट लिंक पठाउनेछौँ।"
+msgstr "Enter your registered email address and we will send password reset instructions."
+
+msgid "रिसेट लिंक पठाउनुहोस्"
+msgstr "Send Reset Link"
+
+msgid "लग-इन पृष्ठमा फर्कनुहोस्"
+msgstr "Back to Login"
+
+msgid "इमेल पठाइयो"
+msgstr "Email Sent"
+
+msgid "रिसेट निर्देशनहरू पठाइयो!"
+msgstr "Reset Instructions Sent!"
+
+msgid "यदि तपाईंले प्रविष्ट गर्नुभएको इमेल हाम्रो प्रणालीमा दर्ता छ भने, केही बेरमा पासवर्ड रिसेट निर्देशनहरू प्राप्त हुनेछ। कृपया आफ्नो इनबक्स वा स्पाम फोल्डर जाँच गर्नुहोस्।"
+msgstr "If the email you entered is registered in our system, you will receive reset instructions shortly. Please check your inbox or spam folder."
+
+msgid "लग-इनमा फर्कनुहोस्"
+msgstr "Return to Login"
+
+msgid "नयाँ पासवर्ड सेट गर्नुहोस्"
+msgstr "Set New Password"
+
+msgid "कृपया आफ्नो खाताको लागि सुरक्षित नयाँ पासवर्ड प्रविष्ट गर्नुहोस्।"
+msgstr "Please enter a secure new password for your account."
+
+msgid "नयाँ पासवर्ड"
+msgstr "New Password"
+
+msgid "नयाँ पासवर्ड पुनः पुष्टि"
+msgstr "Confirm New Password"
+
+msgid "पासवर्ड परिवर्तन गर्नुहोस्"
+msgstr "Change Password"
+
+msgid "अवैध वा म्याद सकिएको लिंक"
+msgstr "Invalid or Expired Link"
+
+msgid "यो पासवर्ड रिसेट लिंक अमान्य भइसकेको छ वा पहिले नै प्रयोग भइसकेको छ।"
+msgstr "This password reset link is invalid or has already been used."
+
+msgid "नयाँ रिसेट लिंक अनुरोध गर्नुहोस्"
+msgstr "Request New Reset Link"
+
+msgid "पासवर्ड परिवर्तन सफल"
+msgstr "Password Changed Successfully"
+
+msgid "पासवर्ड सफलतापूर्वक परिवर्तन भयो!"
+msgstr "Password changed successfully!"
+
+msgid "तपाईंको नयाँ पासवर्ड सक्रिय भएको छ। अब तपाईं नयाँ पासवर्ड प्रयोग गरी लग-इन गर्न सक्नुहुन्छ।"
+msgstr "Your new password is now active. You may now log in with your new password."
+
+msgid "अहिले लग-इन गर्नुहोस्"
+msgstr "Log In Now"
+
+msgid "मेनु"
+msgstr "Menu"
 
 msgid "बधाई छ! तपाईं उत्तीर्ण हुनुभएको छ।"
 msgstr "Congratulations! You have passed."
