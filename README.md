@@ -54,13 +54,7 @@ Designed primarily for the Nepalese educational landscape (SEE / Grade 10, +2 Sc
 
 ---
 
-## 🔑 Default Seed Credentials
 
-| Role | Username | Password | Notes |
-|---|---|---|---|
-| **Administrator** | `admin` | `admin123` | Full Django admin access |
-| **Instructor** | `ram_sharma` | `instructor123` | Course & Exam Author |
-| **Student** | `roshan_student` | `student123` | Enrolled with test history |
 
 ---
 
